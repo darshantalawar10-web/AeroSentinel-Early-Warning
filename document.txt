@@ -1,0 +1,392 @@
+================================================================================
+AEROSENTINEL — COMPLETE PROJECT ARCHITECTURE & IMPLEMENTATION DOCUMENT
+================================================================================
+
+1. PROJECT OVERVIEW & PURPOSE
+--------------------------------------------------------------------------------
+AeroSentinel is an aviation operational risk intelligence, disruption early-
+warning, and gate-conflict management platform focused on Indian domestic
+aviation hubs (VOBL/BLR Bengaluru, VIDP/DEL Delhi, VABB/BOM Mumbai, VOMM/MAA
+Chennai, VOHS/HYD Hyderabad, VOCI/COK Kochi).
+
+Core capabilities:
+- Real-time operational monitoring across flights, gates, weather, and risk alerts.
+- Separation of Demo Scenario (simulated baseline datasets) and Live Data mode
+  (real-time OpenSky Network aircraft telemetry and Open-Meteo weather feeds).
+- Explainable rule-based risk scoring, BFS disruption cascade propagation, and
+  advisory-only gate reassignment (human-in-the-loop; no automated ATC control).
+- Real-time Socket.IO broadcasts scoped to airport rooms (`airport:<ICAO>` and
+  `airport:ALL`).
+- Trained Scikit-learn ML inference (delay regression, risk severity
+  classification, and anomaly detection) integrated via a Node.js compatibility
+  adapter with deterministic rule-based fallback and strict provenance tracking.
+
+
+2. HIGH-LEVEL ARCHITECTURE & DATA FLOW
+--------------------------------------------------------------------------------
+  [React 19 + Vite Frontend :3000]
+       |  REST (JWT Bearer) + Socket.IO (JWT Handshake)
+       v
+  [Node.js + Express + Prisma + Socket.IO Backend :8000]
+       |---> PostgreSQL 15/16 (:5432)   [Sole DB Owner via Prisma ORM - 12 tables]
+       |---> OpenSky Network API        [Live flight state vectors + 120s cache]
+       |---> Open-Meteo API             [Live weather & forecasts + 300s cache]
+       |---> FastAPI ML Service (:8001) [Stateless ML inference + unit normalizer]
+                 ^
+                 |  Trained artifacts (.joblib + model_metadata.json)
+       [aerosentinel-ml-training]       [Offline training on Dataset_cleaned.csv]
+
+
+3. REPOSITORY STRUCTURE
+--------------------------------------------------------------------------------
+D:\aerosentinel (1)\
+├── index.html, package.json, tsconfig.json, vite.config.ts, .env, .env.example
+├── README.md
+├── docs/
+│   └── ML-INTEGRATION-READINESS.md
+├── public/images/
+├── src/                                # React + TypeScript Frontend
+│   ├── App.tsx, main.tsx, index.css
+│   ├── routes/AppRoutes.tsx            # Lazy-loaded React Router v7 routes
+│   ├── hooks/useAeroStore.tsx          # Global context, auth, socket, data modes
+│   ├── services/
+│   │   ├── apiClient.ts                # Switches between mockProvider & apiProvider
+│   │   ├── apiProvider.ts              # Authenticated REST client (/api/*)
+│   │   ├── mockProvider.ts             # Local JSON simulation provider
+│   │   ├── dataMode.ts                 # Demo vs Live dataset selection
+│   │   ├── models.ts                   # Shared TypeScript domain interfaces
+│   │   ├── socketClient.ts             # Socket.IO client + typed events
+│   │   └── weatherRequest.ts           # Live=true query builder
+│   ├── pages/                          # 11 route pages (Overview, Risks, Flights, etc.)
+│   ├── components/                     # UI primitives, layout, domain & overview cards
+│   ├── utils/                          # Date filters, IST formatters, telemetry status
+│   └── data/                           # Canonical simulated JSON datasets
+├── tests/                              # Frontend unit tests (tsx --test)
+└── aerosentinel-backend/
+    ├── docs/                           # API_CONTRACT, ARCHITECTURE, DATABASE_SCHEMA,
+    │                                   # SETUP_GUIDE, SOCKET_EVENTS
+    ├── node-backend/                   # Express + Prisma + Socket.IO Backend (:8000)
+    │   ├── prisma/
+    │   │   ├── schema.prisma           # 12 PostgreSQL models & enums
+    │   │   ├── migrations/             # 0001_init_aerosentinel, 0002_prediction_provenance
+    │   │   └── seed.ts                 # Idempotent database seeder
+    │   ├── src/
+    │   │   ├── server.ts               # HTTP + Socket.IO bootstrap & graceful shutdown
+    │   │   ├── app.ts                  # Express app, helmet, CORS, rate-limit, error handler
+    │   │   ├── config/                 # env.ts (Zod env validation), prisma.ts
+    │   │   ├── middleware/             # auth.ts (JWT + RBAC), validate.ts, errorHandler.ts
+    │   │   ├── routes/                 # index.ts (/api/* router), health.routes.ts
+    │   │   ├── services/external/      # opensky.adapter.ts, openMeteo.adapter.ts
+    │   │   ├── sockets/                # socket.server.ts, socket.types.ts
+    │   │   ├── utils/                  # domainMappers.ts, dtoMappers.ts, errors.ts, logger.ts
+    │   │   └── modules/
+    │   │       ├── auth/               # Register, login, /me, logout (JWT + bcryptjs)
+    │   │       ├── airports/           # Airport hub queries
+    │   │       ├── flights/            # DB flights + /live OpenSky telemetry
+    │   │       ├── gates/              # Gate schedules, overlap detector, advisory reassign
+    │   │       ├── weather/            # Stored weather + Open-Meteo live/forecast
+    │   │       ├── risks/              # Risk alerts, audit logs, explainable risk engine
+    │   │       ├── alerts/             # Operational notifications & acknowledgements
+    │   │       ├── events/             # OperationalEvent nodes & EventCorrelation edges
+    │   │       ├── dashboard/          # Overview KPIs & analytics series
+    │   │       ├── impactAnalysis/     # BFS DAG disruption cascade propagation engine
+    │   │       └── ai/                 # FastAPI ML proxy, adapter, live fusion, fallback
+    │   └── tests/                      # 13 Vitest + Supertest + Socket.IO test suites
+    ├── ml-service/ml-service/          # Python FastAPI Inference Service (:8001)
+    │   ├── .venv/                      # Local Python 3.13.15 virtual environment
+    │   ├── requirements.txt
+    │   ├── .env.example
+    │   ├── app/
+    │   │   ├── main.py                 # FastAPI lifespan, /health, /predict-delay, /predict-risk
+    │   │   ├── schemas.py              # Pydantic v2 request/response + unit fields
+    │   │   ├── models_manager.py       # Artifact loader, normalize_live_features, inference
+    │   │   └── artifacts/              # delay_rf_v1.joblib, risk_rf_v1.joblib,
+    │   │                               # anomaly_if_v1.joblib, model_metadata.json
+    │   └── tests/test_ml_service.py    # Pytest suite (7 tests)
+    └── aerosentinel-ml-training/aerosentinel-ml-training/
+        ├── train.py                    # Offline 19-feature training & artifact exporter
+        ├── requirements.txt
+        ├── data/Dataset_cleaned.csv    # 10,634 rows x 26 columns (Indian aviation+weather)
+        └── artifacts/                  # Exported .joblib pipelines & model_metadata.json
+
+
+4. HOW THE FRONTEND IS BUILT
+--------------------------------------------------------------------------------
+Tech Stack (root package.json):
+- React 19.0.1, React DOM 19.0.1, TypeScript, Vite 8, Tailwind CSS v4 (@tailwindcss/vite)
+- React Router v7 (react-router-dom) with React.lazy + Suspense code splitting
+- Recharts v3 for analytics/risk charts
+- Leaflet + React Leaflet v5 for geospatial airport/flight/weather maps
+- React Flow (@xyflow/react v13) + html-to-image for interactive causal correlation graphs
+- Socket.IO Client v4 (socket.io-client) for real-time updates
+- Lucide React for icons
+
+Pages & Routing (src/routes/AppRoutes.tsx):
+- `/`              -> OverviewDashboard (separate Live Data vs Demo Scenario views)
+- `/risks`         -> RiskIntelligencePage
+- `/risks/:id`     -> RiskDetailPage
+- `/flights`       -> FlightNetworkPage (live OpenSky telemetry + DB/demo flights)
+- `/flights/:id`   -> FlightDetailPage
+- `/gates`         -> GateManagementPage
+- `/weather`       -> WeatherMonitoringPage (explicit Open-Meteo refresh support)
+- `/correlation`   -> EventCorrelationPage
+- `/impact`        -> ImpactAnalysisPage
+- `/analytics`     -> AnalyticsReportsPage
+- `/settings`      -> SettingsPage
+
+State, API Modes & Real-Time Flow:
+- `VITE_API_MODE` (`"mock"` | `"api"`) controls `src/services/apiClient.ts`, switching
+  transparently between `mockProvider.ts` (static JSON fixtures in `src/data/`) and
+  `apiProvider.ts` (authenticated REST calls to `VITE_API_BASE_URL`, default
+  `http://localhost:8000/api`).
+- `dataMode` (`"demo"` | `"live"`) in `useAeroStore.tsx` is independent of API mode:
+  in `"live"` mode, `selectOperationalDataset` clears simulated demo collections so
+  live OpenSky and Open-Meteo feeds are never mixed with demo fixtures.
+- `socketClient.ts` connects to `VITE_SOCKET_URL` (`http://localhost:8000`) with JWT
+  handshake (`auth: { token }`), subscribes to `airport:<CODE>` or `airport:ALL`, and
+  listens for `risk:new-alert`, `risk:updated`, `risk:acknowledged`,
+  `flight:status-updated`, `flight:delay-predicted`, `gate:conflict-detected`,
+  `gate:status-updated`, `weather:warning`, `event:correlated`, and
+  `disruption:propagated`.
+- `apiProvider.ts` includes typed `predictDelay()`, `predictRisk()`, and
+  `getAiHealth()` methods targeting `/api/ai/*` (currently ready for UI integration).
+
+
+5. HOW THE NODE.JS BACKEND IS BUILT
+--------------------------------------------------------------------------------
+Tech Stack (aerosentinel-backend/node-backend/package.json):
+- Node.js (ESM `"type": "module"`), Express 4.21.2, TypeScript 5.8.2
+- Prisma ORM (`@prisma/client` / `prisma` ^6.6.0) with PostgreSQL
+- Socket.IO 4.8.1, Zod 3.24.2, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`
+- Security: `helmet`, `cors` (restricted to `FRONTEND_URL` + dev localhost/127.0.0.1),
+  `express-rate-limit` (240 req/min), `express.json({ limit: '1mb' })`
+- Testing: Vitest 3.1.1 + Supertest 7.1.0 + `socket.io-client`
+
+Database Schema (prisma/schema.prisma — 12 Models):
+1. `User`                  — Operators & administrators (`role`, `desk`, `passwordHash`)
+2. `Airport`               — 6 Indian hubs (`code` ICAO PK, `iata`, `lat`, `lng`, `timezone`, `activeRunways`)
+3. `Flight`                — Schedules, delays, routes, `dataOrigin` (`real|cached|simulated`)
+4. `Gate`                  — Terminal gates, capacity (`Narrowbody|Widebody|Heavy_A380`), `hasConflict`
+5. `GateAssignment`        — Turnaround slots & advisory proposals (`CONFIRMED|PROPOSED_ADVISORY|REJECTED`)
+6. `WeatherObservation`    — METAR/forecast/alert records with `dataOrigin`
+7. `OperationalEvent`      — Correlation graph nodes (`weather|flight|gate|risk|disruption`)
+8. `EventCorrelation`      — Directed weighted edges (`triggers|delays|conflicts_with|cascades_to|mitigates`)
+9. `RiskAlert`             — Risk events, signals, severity, status, `isSimulated`
+10. `DisruptionImpact`     — Computed cascade snapshots (`affectedFlightIds`, `totalDelayMinutes`)
+11. `AlertAcknowledgement` — Immutable operator audit trail (`detected|acknowledged|mitigation_proposed|resolved`)
+12. `PredictionRecord`     — ML & rule-fallback audit log (`modelName`, `modelVersion`, `source`,
+                             `syntheticTraining`, `trainingProvenance`, `featuresUsed`)
+
+REST API Endpoints (`/api/*`):
+- Public: `GET /api/health`, `POST /api/auth/login`, `POST /api/auth/register`
+- Authenticated (Bearer JWT):
+  - Auth: `GET /api/auth/me`, `POST /api/auth/logout`
+  - Airports & Flights: `GET /api/airports`, `GET /api/flights`, `GET /api/flights/live`,
+    `GET /api/flights/:id`, `GET /api/flights/:id/risks`
+  - Gates: `GET /api/gates`, `GET /api/gates/conflicts`, `GET /api/gates/:id`,
+    `POST /api/gates/:id/reassign` (advisory proposal; checks overlap via `gates.conflict.ts`)
+  - Weather: `GET /api/weather`, `GET /api/weather/current` (supports `?live=true`),
+    `GET /api/weather/forecast`, `GET /api/weather/risks`
+  - Risks & Alerts: `GET /api/risks`, `GET /api/risks/:id`, `POST /api/risks/evaluate`,
+    `POST /api/risks/:id/acknowledge`, `GET /api/alerts`, `POST /api/alerts/:id/acknowledge`
+  - Events & Impact: `GET /api/events`, `GET /api/events/correlations`, `GET /api/correlation`,
+    `GET /api/impact-analysis`, `GET /api/impact-analysis/:id` (BFS DAG cascade)
+  - Dashboard: `GET /api/dashboard/overview`, `GET /api/dashboard/analytics`, `GET /api/analytics`
+  - AI / ML Proxy: `GET /api/ai/health`, `POST /api/ai/predict-delay`, `POST /api/ai/predict-risk`
+
+Domain Engines & External Adapters:
+- `riskScoring.engine.ts`: Weighted explainable scoring (Weather 35%, Gate Conflict 30%,
+  Delay Pressure 20%, Crew/Technical 15%) returning factor breakdowns and `isSimulated: true`.
+- `propagation.engine.ts`: Cycle-guarded BFS DAG traversal across `OperationalEvent` and
+  `EventCorrelation` to compute impacted nodes, flights, gates, and total delay minutes.
+- `gates.conflict.ts`: Turnaround window overlap analysis with configurable buffer (10 min).
+- `opensky.adapter.ts`: Fetches OpenSky `/states/all` within India WGS-84 bounding box
+  (`6.5..37.5` lat, `68..97.5` lng), 120s cache, 2.5s timeout, honest `unavailable` fallback.
+- `openMeteo.adapter.ts`: Fetches hourly Open-Meteo forecasts, 300s cache (`WEATHER_CACHE_TTL_SEC`),
+  2.5s timeout, falls back to stored DB observation or `simulated-fallback` without faking live data.
+
+
+6. HOW THE ML TRAINING & INFERENCE SYSTEM IS BUILT
+--------------------------------------------------------------------------------
+A. Offline Training (`aerosentinel-ml-training/aerosentinel-ml-training/train.py`):
+- Dataset: `data/Dataset_cleaned.csv` (10,634 rows, 0 nulls; origins BLR/BOM/CCU/DEL,
+  destinations BOM/DEL/HYD, 6 Indian carriers).
+- Features: Trained strictly on **19 live-available pre-flight features** (5 static commercial
+  columns—`passenger_load_factor`, `airline_rating`, `airport_rating`, `market_share`,
+  `otp_index`—were dropped to eliminate training-serving skew):
+  - Categorical (4): `origin`, `destination`, `airline`, `weather_desc`
+  - Numeric (15): `distance_km`, `wind_speed_kmh`, `precip_mm`, `humidity_pct`,
+    `visibility_km`, `pressure_hpa`, `cloud_cover_pct`, `month`, `day_of_week`,
+    `is_weekend`, `dep_hour`, `arr_hour`, `scheduled_duration_min`,
+    `origin_daily_flights`, `route_frequency`
+- Preprocessing: `ColumnTransformer` with `SimpleImputer(strategy="median")` +
+  `StandardScaler()` for numeric features, and `SimpleImputer(strategy="most_frequent")` +
+  `OneHotEncoder(handle_unknown="ignore", sparse_output=False)` for categorical features.
+- Models (`scikit-learn 1.9.1`, 80/20 stratified train/test split):
+  1. `delay_rf_v1.joblib` (`RandomForestRegressor`, n_estimators=150, max_depth=16, min_samples_leaf=4)
+     -> Validation: MAE `21.2297` min, RMSE `34.3370` min, R2 `0.2422`
+  2. `risk_rf_v1.joblib` (`RandomForestClassifier`, n_estimators=150, max_depth=14, class_weight="balanced")
+     -> Validation: Accuracy `0.6751`, Macro F1 `0.5840` (classes: `high`, `low`, `medium`)
+  3. `anomaly_if_v1.joblib` (`IsolationForest`, n_estimators=150, contamination=0.05)
+     -> Validation: `5.08%` overall outlier rate (`5.11%` normal <=15m, `5.58%` severe >45m)
+- Metadata: `model_metadata.json` (`model_version: "2.1.0-indian-aviation-live19"`,
+  `feature_count: 19`, `synthetic_training: false`).
+
+B. FastAPI Inference Service (`aerosentinel-backend/ml-service/ml-service/`):
+- Built with FastAPI + Uvicorn + Pydantic v2 + Joblib + Pandas + NumPy + Scikit-learn 1.9.1
+  in a local Python 3.13.15 `.venv`.
+- Startup (`lifespan`) calls `MLModelManager.ensure_loaded()`, failing fast with
+  `FileNotFoundError` if any of the 4 artifacts in `app/artifacts/` are missing.
+- `normalize_live_features()` (`app/models_manager.py`):
+  - Converts SI & aviation units into canonical model units:
+    - Visibility -> `visibility_km` (`"m"` `/1000`, `"sm"` `*1.60934`, auto `/1000` if `>50`)
+    - Wind speed -> `wind_speed_kmh` (`"ms"` `*3.6`, `"kts"`/`"kt"` `*1.852`, `"mph"` `*1.60934`)
+    - Distance -> `distance_km` (`"m"` `/1000`, `"nm"` `*1.852`, auto `/1000` if `>10000`)
+    - Pressure -> `pressure_hpa` (`"pa"` `/100` or auto `/100` if `>50000`, `"inhg"` `*33.8639`)
+    - Precipitation -> `precip_mm` (`"in"` `*25.4`)
+  - Maps Open-Meteo WMO `weatherCode` (`0..99`) to training `weather_desc` labels.
+  - Maps ICAO airline callsign prefixes (`IGO->Indigo`, `AIC->Air India`, `VTI->Vistara`,
+    `AXB->Air Asia`, `SEJ->SpiceJet`, `GOW->Go Air`) and Indian ICAO airport codes to IATA.
+  - Clamps all numeric values to physical bounds and imputes missing fields from dataset medians.
+- Endpoints:
+  - `GET /health` -> service status, `syntheticTrainingOnly: false`, metadata, 3 model states.
+  - `POST /predict-delay` -> `predictedDelayMinutes` (`>=0`), `delayClass`, inter-tree
+    agreement `probability` (`0.55..0.97`), `featuresUsed`, `modelMetadata`.
+  - `POST /predict-risk` -> `predictedSeverity`, `probability`, weighted `compositeScore` (`5..99`),
+    `anomalyFlag` (`anomaly_pred == -1 or compositeScore >= 82`), `anomalyScore`, `modelMetadata`.
+
+C. Node.js <-> FastAPI Integration, Live Fusion & Fallback (`src/modules/ai/`):
+- Live Enrichment (`ai.service.ts`): Before calling `ml-service`, enriches payloads by joining:
+  1. PostgreSQL `Flight` & `Airport` records (origin/destination, schedule timing, Haversine
+     distance, `originDailyFlights`, `routeFrequency`).
+  2. Live Open-Meteo current weather (forwarding `visibility` in meters with `visibilityUnit: "m"`,
+     `windSpeedUnit: "kmh"`, `pressureUnit: "hpa"`, `precipUnit: "mm"`, `weatherCode`,
+     `humidityPct`, `cloudCoverPct`) with fallback to `fetchOpenMeteoForecast`.
+  3. Live OpenSky state vectors (`callsign` -> `airline`, `liveDepartureDelayMinutes` when
+     `now > scheduledDeparture` and `onGround === true`).
+- Compatibility Adapter (`ai.adapter.ts`): Strictly validates ML responses via Zod, accepts
+  `ml-service` metadata fields (`dataSource`, `trainingRows`, `featureCount`, `sklearnVersion`,
+  `validationMetrics`), verifies `syntheticTraining` vs `trainingProvenance` consistency,
+  and derives `trainingProvenance` (`"synthetic"` / `"historical"`) if omitted.
+- Fallback (`ai.fallback.ts`): On timeout (`ML_TIMEOUT_MS=2500`), unreachable service, HTTP
+  error, or invalid/inconsistent metadata, executes deterministic rule-based estimation tagged
+  with `source: "rule-fallback"`, `syntheticTraining: false`, `trainingProvenance: "not-applicable"`.
+- Persistence & Broadcast: Writes every prediction (ML or fallback) to PostgreSQL
+  `PredictionRecord` and emits `flight:delay-predicted` / `risk:updated` over Socket.IO.
+
+D. Proactive Early-Warning System (`src/modules/earlyWarning/` + `EarlyWarningPanel.tsx`):
+- Two separate input providers feeding ONE shared prediction, alerting, and propagation pipeline:
+  1. Demo Scenario (`earlyWarning.scenarios.ts`): Deterministic synthetic upcoming flight schedules
+     (5 flights across configured hubs) and 5 scenario presets (`normal_operations`,
+     `developing_fog`, `heavy_rain_low_vis`, `strong_winds`, `combined_weather_disruption`),
+     4 timeline stages each (+20m per stage), accelerated clock, and Start/Pause/Resume/Step/
+     Replay/Reset/Select controls. Scenario selection modifies synthetic inputs only; actual
+     FastAPI ML models (`delay_rf_v1`, `risk_rf_v1`, `anomaly_if_v1`) compute predictions.
+  2. Live Data (`earlyWarning.liveProvider.ts`): Queries verified upcoming `Flight` rows from
+     PostgreSQL within the prediction window and enriches with Open-Meteo and OpenSky telemetry
+     (reporting `insufficient_data` when no verified upcoming schedules exist).
+- Shared Pipeline (`earlyWarning.service.ts`):
+  - Runs `predictDelayService` + `predictRiskService` (recording `inputProvenance` inside
+    `PredictionRecord.featuresUsed` alongside `modelMetadata.trainingProvenance`).
+  - Evaluates warning rules (`predictedDelayMinutes >= 15`, `riskSeverity != 'low'`, or `anomalyFlag`).
+  - Upserts deduplicated `RiskAlert` records (`EW-DEMO-*` with `isSimulated: true`, `EW-LIVE-*`
+    with `isSimulated: false`), preserves operator audit trail on updates, and emits `risk:new-alert`
+    / `risk:updated`.
+  - Connects qualifying warnings to `traverseDisruptionCascade()` (BFS propagation) and emits
+    `disruption:propagated`.
+  - Non-overlapping periodic scheduler (`startEarlyWarningScheduler` / `stopEarlyWarningScheduler`).
+- Endpoints (`/api/early-warning/*`, authenticated):
+  - `GET /api/early-warning/status` (includes `responses` and `metrics` for `demo` & `live`)
+  - `POST /api/early-warning/evaluate`
+  - `POST /api/early-warning/simulation/control`
+  - `POST /api/early-warning/response` (operator lifecycle transitions & counterfactual assessment)
+- Frontend UI (`src/components/overview/EarlyWarningPanel.tsx` in `OverviewDashboard.tsx`):
+  - Renders separate Demo Scenario (controls, timeline, simulated clock, warnings) and Live Data
+    (provider freshness/statuses, warnings) sections without altering KPIs or Hazard Simulator.
+
+E. Proactive Mitigation & Operational Response Management (`earlyWarning.response.ts`):
+- Response Lifecycle (`new_warning` -> `acknowledged` -> `under_review` -> `mitigation_proposed`
+  -> `proposal_accepted` | `proposal_rejected` -> `monitoring` -> `resolved`), persisting operator
+  identity and timestamps into `AlertAcknowledgement` without modifying `prisma/schema.prisma`.
+- Context-Aware Mitigation Recommendations (`buildContextAwareRecommendations`):
+  - Derives structured `gate_conflict`, `potential_flight_delay`, `developing_weather_risk`, and
+    `combined_weather_operational` actions with triggering factors, feasibility checks
+    (`isCapacityCompatible`, `hasWindowOverlap`), expected benefit, and limitations.
+- Baseline vs Proactive Intervention Counterfactual (`computeSimulatedCounterfactual`):
+  - Clones identical deterministic Demo gate/flight/correlation state into Baseline (no
+    intervention) and Intervention (isolated simulated state only; never mutates real DB gates),
+    re-runs `analyzeGateOverlaps` and `traverseDisruptionCascade`, and reports honest deltas.
+- Operational Response Metrics (`computeOperationalResponseMetrics`):
+  - Calculates average lead time, time to acknowledge, time to first review, and time to
+    proposal strictly from recorded timestamps (showing `Unavailable` when absent).
+
+
+7. ENVIRONMENT VARIABLES & STARTUP COMMANDS
+--------------------------------------------------------------------------------
+Environment files:
+- Frontend (`.env`):
+  `VITE_API_MODE="api"`, `VITE_API_BASE_URL="http://localhost:8000/api"`,
+  `VITE_SOCKET_URL="http://localhost:8000"`
+- Node Backend (`aerosentinel-backend/node-backend/.env`):
+  `PORT="8000"`, `FRONTEND_URL="http://localhost:3000"`, `DATABASE_URL` (PostgreSQL),
+  `JWT_SECRET`, `ML_SERVICE_URL="http://localhost:8001"`, `ML_TIMEOUT_MS="2500"`,
+  `WEATHER_CACHE_TTL_SEC="300"`, `OPENSKY_BASE_URL`, `OPEN_METEO_BASE_URL`
+- ML Service (`aerosentinel-backend/ml-service/ml-service/.env.example`):
+  `ML_HOST="0.0.0.0"`, `ML_PORT="8001"`, `MODEL_DIR="app/artifacts"`
+
+Local Startup Commands:
+1. ML Service (from `aerosentinel-backend\ml-service\ml-service`):
+   .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8001
+2. Node Backend (from `aerosentinel-backend\node-backend`):
+   npm run dev
+3. Frontend (from repository root `D:\aerosentinel (1)`):
+   npm run dev
+
+Default Seeded Accounts (see `aerosentinel-backend/docs/SETUP_GUIDE.md`):
+- Administrator: `admin@aerosentinel.ops` / `AeroAdmin2026!`
+- Operator:      `operator@aerosentinel.ops` / `AeroOps2026!`
+
+
+8. VERIFIED TEST & BUILD STATUS
+--------------------------------------------------------------------------------
+- ML Service (`pytest -v`): 7 passed (health, delay prediction, SI unit normalization & WMO
+  codes, auto-units/callsigns/clamping, risk+anomaly prediction, missing-artifact fail-fast,
+  422 validation).
+- Node Backend (`npm run lint`, `npm run build`, `npm test`): TypeScript lint/build exited 0;
+  Vitest passed 14 test files / 77 tests (including `earlyWarning.test.ts` lifecycle,
+  gate feasibility, counterfactual baseline-vs-intervention, response metrics, live context
+  fusion, duplicate-alert prevention, propagation, provenance, and fallback tests).
+- Frontend (`npm run lint`, `npm test`, `npm run build`): TypeScript lint exited 0; 21/21 unit
+  tests passed; Vite production bundle (`vite build`) succeeded (`✓ built in 1.16s`).
+- Live E2E Early-Warning & Counterfactual Verification (Express + PostgreSQL + FastAPI `ml-service`):
+  - `combined_weather_disruption` (Stage 3): `EW-DEMO-DEMO-AIC865` generated 3 structured
+    recommendations (`gate_conflict`, `potential_flight_delay`, `combined_weather_operational`),
+    transitioned through `acknowledge -> review -> propose_mitigation -> accept_proposal`, and
+    computed counterfactual comparison (`affectedFlights`: 4->1, `affectedGates`: 2->0,
+    `estimatedDownstreamDelayMinutes`: 80->38, `gateConflicts`: 1->0, `outcome: "improved"`).
+  - Live Data: Returned honest `insufficient_data` when 0 seeded PostgreSQL flights fell in
+    the upcoming window (without fabricating live schedules).
+================================================================================
+
+
+How to Run the Application (3 Terminals in PowerShell)
+
+Ensure PostgreSQL (localhost:5432, database aerosentinel) is running, then start each service from its directory:
+
+Terminal 1 — FastAPI ML Service (:8001)
+
+powershell
+cd "D:\aerosentinel (1)\aerosentinel-backend\ml-service\ml-service"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8001
+
+Terminal 2 — Node.js Backend + Socket.IO (:8000)
+
+powershell
+cd "D:\aerosentinel (1)\aerosentinel-backend\node-backend"
+npm run dev
+
+Terminal 3 — React + Vite Frontend (:3000)
+
+powershell
+cd "D:\aerosentinel (1)"
+npm run dev

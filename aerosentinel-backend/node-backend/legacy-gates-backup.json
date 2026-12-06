@@ -1,0 +1,531 @@
+{
+  "createdAt": "2026-12-03T09:43:00.092Z",
+  "note": "Legacy gates and their assignments; exported before cleanup.",
+  "gates": [
+    {
+      "id": "GATE-FRA-F05",
+      "code": "F05",
+      "airportCode": "EDDF",
+      "terminal": "Terminal 1",
+      "status": "occupied",
+      "assignedFlightId": "FLT-1016",
+      "capacity": "Widebody",
+      "hasConflict": false,
+      "conflictReason": null,
+      "history": [
+        {
+          "action": "Catering truck cleared",
+          "operator": "Fraport Ops",
+          "timestamp": "2026-11-30T10:12:00Z",
+          "flightNumber": "AS-388"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.113Z",
+      "assignments": [
+        {
+          "id": "GATE-FRA-F05__FLT-1016",
+          "gateId": "GATE-FRA-F05",
+          "flightId": "FLT-1016",
+          "flightNumber": "AS-388",
+          "scheduledStart": "2026-11-30T10:10:00.000Z",
+          "scheduledEnd": "2026-11-30T12:05:00.000Z",
+          "estimatedStart": "2026-11-30T10:15:00.000Z",
+          "estimatedEnd": "2026-11-30T12:10:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.115Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-FRA-F10",
+      "code": "F10",
+      "airportCode": "EDDF",
+      "terminal": "Terminal 2",
+      "status": "free",
+      "assignedFlightId": null,
+      "capacity": "Narrowbody",
+      "hasConflict": false,
+      "conflictReason": null,
+      "history": [
+        {
+          "action": "Pushback completed",
+          "operator": "Fraport Ops",
+          "timestamp": "2026-11-30T09:30:00Z",
+          "flightNumber": "AS-155"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.116Z",
+      "assignments": [
+        {
+          "id": "GATE-FRA-F10__FLT-1030",
+          "gateId": "GATE-FRA-F10",
+          "flightId": "FLT-1030",
+          "flightNumber": "AS-640",
+          "scheduledStart": "2026-11-30T15:20:00.000Z",
+          "scheduledEnd": "2026-11-30T17:00:00.000Z",
+          "estimatedStart": "2026-11-30T15:20:00.000Z",
+          "estimatedEnd": "2026-11-30T17:00:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.118Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-LHR-E02",
+      "code": "E02",
+      "airportCode": "EGLL",
+      "terminal": "Terminal 5",
+      "status": "conflict",
+      "assignedFlightId": "FLT-1013",
+      "capacity": "Heavy_A380",
+      "hasConflict": true,
+      "conflictReason": "LVP fog arrival spacing pushed AS-318 turnaround into AS-402 tow-in slot.",
+      "history": [
+        {
+          "action": "CAT III approach holding",
+          "operator": "HAL Stand Control",
+          "timestamp": "2026-11-30T09:40:00Z",
+          "flightNumber": "AS-318"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.105Z",
+      "assignments": [
+        {
+          "id": "GATE-LHR-E02__FLT-1013",
+          "gateId": "GATE-LHR-E02",
+          "flightId": "FLT-1013",
+          "flightNumber": "AS-318",
+          "scheduledStart": "2026-11-30T09:30:00.000Z",
+          "scheduledEnd": "2026-11-30T11:10:00.000Z",
+          "estimatedStart": "2026-11-30T10:15:00.000Z",
+          "estimatedEnd": "2026-11-30T12:05:00.000Z",
+          "isConflict": true,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.106Z"
+        },
+        {
+          "id": "GATE-LHR-E02__FLT-1017",
+          "gateId": "GATE-LHR-E02",
+          "flightId": "FLT-1017",
+          "flightNumber": "AS-402",
+          "scheduledStart": "2026-11-30T11:35:00.000Z",
+          "scheduledEnd": "2026-11-30T13:20:00.000Z",
+          "estimatedStart": "2026-11-30T11:35:00.000Z",
+          "estimatedEnd": "2026-11-30T13:35:00.000Z",
+          "isConflict": true,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.107Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-LHR-E09",
+      "code": "E09",
+      "airportCode": "EGLL",
+      "terminal": "Terminal 5",
+      "status": "free",
+      "assignedFlightId": null,
+      "capacity": "Heavy_A380",
+      "hasConflict": false,
+      "conflictReason": null,
+      "history": [
+        {
+          "action": "Stand vacated",
+          "operator": "HAL Stand Control",
+          "timestamp": "2026-11-30T08:50:00Z",
+          "flightNumber": "AS-094"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.109Z",
+      "assignments": [
+        {
+          "id": "GATE-LHR-E09__FLT-1028",
+          "gateId": "GATE-LHR-E09",
+          "flightId": "FLT-1028",
+          "flightNumber": "AS-604",
+          "scheduledStart": "2026-11-30T14:40:00.000Z",
+          "scheduledEnd": "2026-11-30T16:30:00.000Z",
+          "estimatedStart": "2026-11-30T14:40:00.000Z",
+          "estimatedEnd": "2026-11-30T16:30:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.111Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-ATL-D11",
+      "code": "D11",
+      "airportCode": "KATL",
+      "terminal": "Concourse D",
+      "status": "occupied",
+      "assignedFlightId": "FLT-1010",
+      "capacity": "Narrowbody",
+      "hasConflict": false,
+      "conflictReason": null,
+      "history": [
+        {
+          "action": "Jetbridge docked",
+          "operator": "ATL Ops",
+          "timestamp": "2026-11-30T10:35:00Z",
+          "flightNumber": "AS-280"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.098Z",
+      "assignments": [
+        {
+          "id": "GATE-ATL-D11__FLT-1010",
+          "gateId": "GATE-ATL-D11",
+          "flightId": "FLT-1010",
+          "flightNumber": "AS-280",
+          "scheduledStart": "2026-11-30T10:40:00.000Z",
+          "scheduledEnd": "2026-11-30T12:15:00.000Z",
+          "estimatedStart": "2026-11-30T10:40:00.000Z",
+          "estimatedEnd": "2026-11-30T12:15:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.100Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-ATL-D14",
+      "code": "D14",
+      "airportCode": "KATL",
+      "terminal": "Concourse D",
+      "status": "turnaround",
+      "assignedFlightId": "FLT-1011",
+      "capacity": "Widebody",
+      "hasConflict": false,
+      "conflictReason": null,
+      "history": [
+        {
+          "action": "Baggage offload complete",
+          "operator": "Ramp Crew 2",
+          "timestamp": "2026-11-30T10:02:00Z",
+          "flightNumber": "AS-295"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.101Z",
+      "assignments": [
+        {
+          "id": "GATE-ATL-D14__FLT-1011",
+          "gateId": "GATE-ATL-D14",
+          "flightId": "FLT-1011",
+          "flightNumber": "AS-295",
+          "scheduledStart": "2026-11-30T09:50:00.000Z",
+          "scheduledEnd": "2026-11-30T11:30:00.000Z",
+          "estimatedStart": "2026-11-30T09:55:00.000Z",
+          "estimatedEnd": "2026-11-30T11:40:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.103Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-JFK-A04",
+      "code": "A04",
+      "airportCode": "KJFK",
+      "terminal": "Terminal 4",
+      "status": "conflict",
+      "assignedFlightId": "FLT-1001",
+      "capacity": "Widebody",
+      "hasConflict": true,
+      "conflictReason": "Arrival overrun of AS-104 overlaps scheduled departure prep for AS-208 by 28 min.",
+      "history": [
+        {
+          "action": "Departed on schedule",
+          "operator": "Gate Ops Auto",
+          "timestamp": "2026-11-30T08:10:00Z",
+          "flightNumber": "AS-088"
+        },
+        {
+          "action": "Inbound delay flagged (+40m)",
+          "operator": "Surface Mgmt",
+          "timestamp": "2026-11-30T10:42:00Z",
+          "flightNumber": "AS-104"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.063Z",
+      "assignments": [
+        {
+          "id": "GATE-JFK-A04__FLT-1001",
+          "gateId": "GATE-JFK-A04",
+          "flightId": "FLT-1001",
+          "flightNumber": "AS-104",
+          "scheduledStart": "2026-11-30T10:15:00.000Z",
+          "scheduledEnd": "2026-11-30T11:45:00.000Z",
+          "estimatedStart": "2026-11-30T10:55:00.000Z",
+          "estimatedEnd": "2026-11-30T12:25:00.000Z",
+          "isConflict": true,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.069Z"
+        },
+        {
+          "id": "GATE-JFK-A04__FLT-1006",
+          "gateId": "GATE-JFK-A04",
+          "flightId": "FLT-1006",
+          "flightNumber": "AS-208",
+          "scheduledStart": "2026-11-30T11:55:00.000Z",
+          "scheduledEnd": "2026-11-30T13:30:00.000Z",
+          "estimatedStart": "2026-11-30T11:57:00.000Z",
+          "estimatedEnd": "2026-11-30T13:45:00.000Z",
+          "isConflict": true,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.074Z"
+        },
+        {
+          "id": "GATE-JFK-A04__FLT-1019",
+          "gateId": "GATE-JFK-A04",
+          "flightId": "FLT-1019",
+          "flightNumber": "AS-415",
+          "scheduledStart": "2026-11-30T14:30:00.000Z",
+          "scheduledEnd": "2026-11-30T16:10:00.000Z",
+          "estimatedStart": "2026-11-30T14:30:00.000Z",
+          "estimatedEnd": "2026-11-30T16:10:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.075Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-JFK-A08",
+      "code": "A08",
+      "airportCode": "KJFK",
+      "terminal": "Terminal 4",
+      "status": "free",
+      "assignedFlightId": null,
+      "capacity": "Widebody",
+      "hasConflict": false,
+      "conflictReason": null,
+      "history": [
+        {
+          "action": "Cleared ramp & jetbridge",
+          "operator": "Ramp Lead M. Reyes",
+          "timestamp": "2026-11-30T09:50:00Z",
+          "flightNumber": "AS-102"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.077Z",
+      "assignments": [
+        {
+          "id": "GATE-JFK-A08__FLT-1024",
+          "gateId": "GATE-JFK-A08",
+          "flightId": "FLT-1024",
+          "flightNumber": "AS-512",
+          "scheduledStart": "2026-11-30T14:15:00.000Z",
+          "scheduledEnd": "2026-11-30T15:50:00.000Z",
+          "estimatedStart": "2026-11-30T14:15:00.000Z",
+          "estimatedEnd": "2026-11-30T15:50:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.080Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-JFK-B12",
+      "code": "B12",
+      "airportCode": "KJFK",
+      "terminal": "Terminal 5",
+      "status": "turnaround",
+      "assignedFlightId": "FLT-1002",
+      "capacity": "Narrowbody",
+      "hasConflict": false,
+      "conflictReason": null,
+      "history": [
+        {
+          "action": "Blocks on; fueling active",
+          "operator": "Ramp Team 4",
+          "timestamp": "2026-11-30T09:45:00Z",
+          "flightNumber": "AS-118"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.082Z",
+      "assignments": [
+        {
+          "id": "GATE-JFK-B12__FLT-1002",
+          "gateId": "GATE-JFK-B12",
+          "flightId": "FLT-1002",
+          "flightNumber": "AS-118",
+          "scheduledStart": "2026-11-30T09:40:00.000Z",
+          "scheduledEnd": "2026-11-30T11:15:00.000Z",
+          "estimatedStart": "2026-11-30T09:45:00.000Z",
+          "estimatedEnd": "2026-11-30T11:25:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.083Z"
+        },
+        {
+          "id": "GATE-JFK-B12__FLT-1015",
+          "gateId": "GATE-JFK-B12",
+          "flightId": "FLT-1015",
+          "flightNumber": "AS-334",
+          "scheduledStart": "2026-11-30T12:10:00.000Z",
+          "scheduledEnd": "2026-11-30T13:40:00.000Z",
+          "estimatedStart": "2026-11-30T12:10:00.000Z",
+          "estimatedEnd": "2026-11-30T13:40:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.085Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-JFK-B19",
+      "code": "B19",
+      "airportCode": "KJFK",
+      "terminal": "Terminal 5",
+      "status": "occupied",
+      "assignedFlightId": "FLT-1003",
+      "capacity": "Narrowbody",
+      "hasConflict": false,
+      "conflictReason": null,
+      "history": [
+        {
+          "action": "Boarding commenced",
+          "operator": "Gate Agent K. Patel",
+          "timestamp": "2026-11-30T10:28:00Z",
+          "flightNumber": "AS-142"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.086Z",
+      "assignments": [
+        {
+          "id": "GATE-JFK-B19__FLT-1003",
+          "gateId": "GATE-JFK-B19",
+          "flightId": "FLT-1003",
+          "flightNumber": "AS-142",
+          "scheduledStart": "2026-11-30T10:30:00.000Z",
+          "scheduledEnd": "2026-11-30T12:00:00.000Z",
+          "estimatedStart": "2026-11-30T10:30:00.000Z",
+          "estimatedEnd": "2026-11-30T12:00:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.088Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-ORD-C03",
+      "code": "C03",
+      "airportCode": "KORD",
+      "terminal": "Terminal 1",
+      "status": "conflict",
+      "assignedFlightId": "FLT-1007",
+      "capacity": "Narrowbody",
+      "hasConflict": true,
+      "conflictReason": "De-icing hold extends AS-221 occupancy into AS-309 boarding window (+22m overlap).",
+      "history": [
+        {
+          "action": "De-icing pad queue delay",
+          "operator": "ORD Ramp Control",
+          "timestamp": "2026-11-30T10:15:00Z",
+          "flightNumber": "AS-221"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.090Z",
+      "assignments": [
+        {
+          "id": "GATE-ORD-C03__FLT-1007",
+          "gateId": "GATE-ORD-C03",
+          "flightId": "FLT-1007",
+          "flightNumber": "AS-221",
+          "scheduledStart": "2026-11-30T10:00:00.000Z",
+          "scheduledEnd": "2026-11-30T11:20:00.000Z",
+          "estimatedStart": "2026-11-30T10:05:00.000Z",
+          "estimatedEnd": "2026-11-30T11:58:00.000Z",
+          "isConflict": true,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.091Z"
+        },
+        {
+          "id": "GATE-ORD-C03__FLT-1012",
+          "gateId": "GATE-ORD-C03",
+          "flightId": "FLT-1012",
+          "flightNumber": "AS-309",
+          "scheduledStart": "2026-11-30T11:36:00.000Z",
+          "scheduledEnd": "2026-11-30T13:05:00.000Z",
+          "estimatedStart": "2026-11-30T11:36:00.000Z",
+          "estimatedEnd": "2026-11-30T13:25:00.000Z",
+          "isConflict": true,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.093Z"
+        }
+      ]
+    },
+    {
+      "id": "GATE-ORD-C07",
+      "code": "C07",
+      "airportCode": "KORD",
+      "terminal": "Terminal 1",
+      "status": "free",
+      "assignedFlightId": null,
+      "capacity": "Narrowbody",
+      "hasConflict": false,
+      "conflictReason": null,
+      "history": [
+        {
+          "action": "Pushed back clean",
+          "operator": "ORD Ramp Control",
+          "timestamp": "2026-11-30T09:15:00Z",
+          "flightNumber": "AS-190"
+        }
+      ],
+      "updatedAt": "2026-12-02T10:30:47.095Z",
+      "assignments": [
+        {
+          "id": "GATE-ORD-C07__FLT-1025",
+          "gateId": "GATE-ORD-C07",
+          "flightId": "FLT-1025",
+          "flightNumber": "AS-520",
+          "scheduledStart": "2026-11-30T15:00:00.000Z",
+          "scheduledEnd": "2026-11-30T16:30:00.000Z",
+          "estimatedStart": "2026-11-30T15:00:00.000Z",
+          "estimatedEnd": "2026-11-30T16:30:00.000Z",
+          "isConflict": false,
+          "proposalStatus": "CONFIRMED",
+          "proposedBy": null,
+          "reason": null,
+          "createdAt": "2026-12-02T10:30:47.097Z"
+        }
+      ]
+    }
+  ]
+}

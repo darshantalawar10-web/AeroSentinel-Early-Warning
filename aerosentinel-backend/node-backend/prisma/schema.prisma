@@ -1,0 +1,382 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  administrator
+  operator
+}
+
+enum FlightStatus {
+  scheduled
+  enroute
+  landed
+  delayed
+  diverted
+}
+
+enum GateStatus {
+  occupied
+  free
+  turnaround
+  conflict
+}
+
+enum GateCapacity {
+  Narrowbody
+  Widebody
+  Heavy_A380
+}
+
+enum ProposalStatus {
+  CONFIRMED
+  PROPOSED_ADVISORY
+  REJECTED
+}
+
+enum RiskCategory {
+  weather
+  technical
+  crew
+  airspace
+}
+
+enum RiskSeverity {
+  low
+  medium
+  high
+  critical
+}
+
+enum ImpactLevel {
+  low
+  medium
+  high
+}
+
+enum RiskStatus {
+  open
+  acknowledged
+  resolved
+}
+
+enum WeatherObservationType {
+  METAR
+  forecast
+  alert
+}
+
+enum WeatherAdvisoryLevel {
+  normal
+  advisory
+  warning
+  severe
+}
+
+enum CorrelationNodeType {
+  weather
+  flight
+  gate
+  risk
+  disruption
+}
+
+enum CorrelationRelationType {
+  triggers
+  delays
+  conflicts_with
+  cascades_to
+  mitigates
+}
+
+enum AuditAction {
+  detected
+  acknowledged
+  mitigation_proposed
+  resolved
+}
+
+enum DataOrigin {
+  real
+  cached
+  simulated
+}
+
+model User {
+  id               String                 @id @default(uuid())
+  name             String
+  email            String                 @unique
+  passwordHash     String
+  role             UserRole               @default(operator)
+  desk             String                 @default("Global Dispatch Center")
+  avatarUrl        String?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  acknowledgements AlertAcknowledgement[]
+
+  @@map("users")
+}
+
+model Airport {
+  code                String               @id
+  iata                String               @unique
+  name                String
+  city                String
+  country             String
+  lat                 Float
+  lng                 Float
+  timezone            String
+  activeRunways       String[]
+  departingFlights    Flight[]             @relation("FlightOrigin")
+  arrivingFlights     Flight[]             @relation("FlightDestination")
+  gates               Gate[]
+  weatherObservations WeatherObservation[]
+  operationalEvents   OperationalEvent[]
+  riskAlerts          RiskAlert[]
+
+  @@map("airports")
+}
+
+model Flight {
+  id                 String             @id
+  flightNumber       String
+  airline            String
+  originCode         String
+  destinationCode    String
+  scheduledDeparture DateTime
+  scheduledArrival   DateTime
+  estimatedDeparture DateTime
+  estimatedArrival   DateTime
+  status             FlightStatus
+  delayMinutes       Int                @default(0)
+  aircraftType       String
+  gateAssigned       String
+  tailNumber         String
+  route              Json
+  altitudeFt         Int?
+  speedKts           Int?
+  passengers         Int?
+  dataOrigin         DataOrigin         @default(simulated)
+  updatedAt          DateTime           @updatedAt
+
+  origin          Airport            @relation("FlightOrigin", fields: [originCode], references: [code])
+  destination     Airport            @relation("FlightDestination", fields: [destinationCode], references: [code])
+  gateAssignments GateAssignment[]
+  predictions     PredictionRecord[]
+
+  @@index([flightNumber])
+  @@index([originCode, status])
+  @@index([destinationCode, status])
+  @@index([scheduledDeparture])
+  @@map("flights")
+}
+
+model Gate {
+  id               String           @id
+  code             String
+  airportCode      String
+  terminal         String
+  status           GateStatus
+  assignedFlightId String?
+  capacity         GateCapacity
+  hasConflict      Boolean          @default(false)
+  conflictReason   String?
+  history          Json             @default("[]")
+  updatedAt        DateTime         @updatedAt
+
+  airport     Airport          @relation(fields: [airportCode], references: [code])
+  assignments GateAssignment[]
+
+  @@unique([airportCode, code])
+  @@index([airportCode, hasConflict])
+  @@map("gates")
+}
+
+model GateAssignment {
+  id             String         @id @default(uuid())
+  gateId         String
+  flightId       String
+  flightNumber   String
+  scheduledStart DateTime
+  scheduledEnd   DateTime
+  estimatedStart DateTime
+  estimatedEnd   DateTime
+  isConflict     Boolean        @default(false)
+  proposalStatus ProposalStatus @default(CONFIRMED)
+  proposedBy     String?
+  reason         String?
+  createdAt      DateTime       @default(now())
+
+  gate   Gate   @relation(fields: [gateId], references: [id], onDelete: Cascade)
+  flight Flight @relation(fields: [flightId], references: [id], onDelete: Cascade)
+
+  @@index([gateId, estimatedStart, estimatedEnd])
+  @@map("gate_assignments")
+}
+
+model WeatherObservation {
+  id                String                 @id
+  type              WeatherObservationType
+  airportCode       String
+  location          String
+  lat               Float
+  lng               Float
+  cellRadiusKm      Float
+  conditions        String
+  temperature       Float
+  windSpeedKts      Int
+  windGustKts       Int?
+  windDirectionDeg  Int
+  windCardinal      String
+  visibilityKm      Float
+  precipitationMmHr Float
+  ceilingFt         Int
+  advisoryLevel     WeatherAdvisoryLevel
+  startTime         DateTime
+  endTime           DateTime
+  affectedFlightIds String[]
+  linkedRiskIds     String[]
+  summary           String
+  dataOrigin        DataOrigin             @default(simulated)
+  fetchedAt         DateTime               @default(now())
+
+  airport Airport @relation(fields: [airportCode], references: [code])
+
+  @@index([airportCode, fetchedAt])
+  @@map("weather_observations")
+}
+
+model OperationalEvent {
+  id             String              @id
+  nodeType       CorrelationNodeType
+  label          String
+  subtitle       String
+  airportCode    String
+  severity       RiskSeverity
+  linkedEntityId String
+  posX           Float               @default(0)
+  posY           Float               @default(0)
+  metrics        Json                @default("{}")
+  occurredAt     DateTime            @default(now())
+
+  airport           Airport            @relation(fields: [airportCode], references: [code])
+  outgoingEdges     EventCorrelation[] @relation("CorrelationSource")
+  incomingEdges     EventCorrelation[] @relation("CorrelationTarget")
+  disruptionImpacts DisruptionImpact[]
+
+  @@index([airportCode, nodeType])
+  @@map("operational_events")
+}
+
+model RiskAlert {
+  id                  String       @id
+  alertCode           String?      @unique
+  recordType          String       @default("risk")
+  title               String
+  category            RiskCategory
+  airportCode         String
+  severity            RiskSeverity
+  impact              ImpactLevel
+  probability         Int
+  score               Int
+  detectedSignals     Json         @default("[]")
+  relatedFlightIds    String[]
+  relatedGateIds      String[]
+  predictedOccurrence DateTime
+  description         String
+  consequences        String[]
+  suggestedActions    String[]
+  status              RiskStatus   @default(open)
+  acknowledgedBy      String?
+  acknowledgedAt      DateTime?
+  isSimulated         Boolean      @default(true)
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  airport          Airport                @relation(fields: [airportCode], references: [code])
+  acknowledgements AlertAcknowledgement[]
+  predictions      PredictionRecord[]
+
+  @@index([airportCode, status, severity])
+  @@index([score])
+  @@map("risk_alerts")
+}
+
+model EventCorrelation {
+  id            String                  @id
+  sourceEventId String
+  targetEventId String
+  relationType  CorrelationRelationType
+  strength      Float
+  label         String
+  windowMinutes Int                     @default(240)
+
+  sourceEvent OperationalEvent @relation("CorrelationSource", fields: [sourceEventId], references: [id], onDelete: Cascade)
+  targetEvent OperationalEvent @relation("CorrelationTarget", fields: [targetEventId], references: [id], onDelete: Cascade)
+
+  @@index([sourceEventId])
+  @@index([targetEventId])
+  @@map("event_correlations")
+}
+
+model DisruptionImpact {
+  id                    String       @id @default(uuid())
+  triggerEventId        String
+  affectedFlightIds     String[]
+  affectedGateIds       String[]
+  estimatedDelayMinutes Int
+  impactSeverity        RiskSeverity
+  isPredicted           Boolean      @default(true)
+  isSimulated           Boolean      @default(true)
+  computedAt            DateTime     @default(now())
+
+  triggerEvent OperationalEvent @relation(fields: [triggerEventId], references: [id], onDelete: Cascade)
+
+  @@index([triggerEventId])
+  @@map("disruption_impacts")
+}
+
+model AlertAcknowledgement {
+  id          String      @id @default(uuid())
+  riskAlertId String
+  userId      String?
+  actorName   String
+  action      AuditAction
+  note        String
+  createdAt   DateTime    @default(now())
+
+  riskAlert RiskAlert @relation(fields: [riskAlertId], references: [id], onDelete: Cascade)
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([riskAlertId, createdAt])
+  @@map("alert_acknowledgements")
+}
+
+model PredictionRecord {
+  id             String   @id @default(uuid())
+  flightId       String?
+  riskAlertId    String?
+  predictionType String
+  predictedLabel String
+  probability    Float
+  predictedValue Float?
+  featuresUsed   Json
+  modelName      String
+  modelVersion   String
+  source            String   @default("rule-fallback")
+  syntheticTraining Boolean  @default(false)
+  trainingProvenance String   @default("unknown")
+  createdAt      DateTime @default(now())
+
+  flight    Flight?    @relation(fields: [flightId], references: [id], onDelete: SetNull)
+  riskAlert RiskAlert? @relation(fields: [riskAlertId], references: [id], onDelete: SetNull)
+
+  @@index([flightId])
+  @@index([riskAlertId])
+  @@map("prediction_records")
+}

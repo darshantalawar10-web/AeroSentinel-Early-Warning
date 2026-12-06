@@ -1,0 +1,68 @@
+﻿[
+  {
+    "code": "VOBL",
+    "iata": "BLR",
+    "name": "Kempegowda International Airport",
+    "city": "Bengaluru, Karnataka",
+    "country": "India",
+    "lat": 13.1986,
+    "lng": 77.7066,
+    "timezone": "Asia/Kolkata",
+    "activeRunways": ["09L/27R", "09R/27L"]
+  },
+  {
+    "code": "VIDP",
+    "iata": "DEL",
+    "name": "Indira Gandhi International Airport",
+    "city": "Delhi",
+    "country": "India",
+    "lat": 28.5562,
+    "lng": 77.1,
+    "timezone": "Asia/Kolkata",
+    "activeRunways": ["10/28", "11L/29R", "11R/29L"]
+  },
+  {
+    "code": "VABB",
+    "iata": "BOM",
+    "name": "Chhatrapati Shivaji Maharaj International Airport",
+    "city": "Mumbai, Maharashtra",
+    "country": "India",
+    "lat": 19.0896,
+    "lng": 72.8656,
+    "timezone": "Asia/Kolkata",
+    "activeRunways": ["09/27", "14/32"]
+  },
+  {
+    "code": "VOMM",
+    "iata": "MAA",
+    "name": "Chennai International Airport",
+    "city": "Chennai, Tamil Nadu",
+    "country": "India",
+    "lat": 12.9941,
+    "lng": 80.1709,
+    "timezone": "Asia/Kolkata",
+    "activeRunways": ["07/25", "12/30"]
+  },
+  {
+    "code": "VOHS",
+    "iata": "HYD",
+    "name": "Rajiv Gandhi International Airport",
+    "city": "Hyderabad, Telangana",
+    "country": "India",
+    "lat": 17.2403,
+    "lng": 78.4294,
+    "timezone": "Asia/Kolkata",
+    "activeRunways": ["09L/27R", "09R/27L"]
+  },
+  {
+    "code": "VOCI",
+    "iata": "COK",
+    "name": "Cochin International Airport",
+    "city": "Kochi, Kerala",
+    "country": "India",
+    "lat": 10.152,
+    "lng": 76.4019,
+    "timezone": "Asia/Kolkata",
+    "activeRunways": ["09/27"]
+  }
+]

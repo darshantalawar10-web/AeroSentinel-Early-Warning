@@ -1,0 +1,72 @@
+[
+  {
+    "code": "KJFK",
+    "iata": "JFK",
+    "name": "John F. Kennedy International",
+    "city": "New York, NY",
+    "country": "United States",
+    "lat": 40.6413,
+    "lng": -73.7781,
+    "timezone": "America/New_York",
+    "activeRunways": [
+      "04L/22R",
+      "13R/31L"
+    ]
+  },
+  {
+    "code": "KORD",
+    "iata": "ORD",
+    "name": "Chicago O'Hare International",
+    "city": "Chicago, IL",
+    "country": "United States",
+    "lat": 41.9742,
+    "lng": -87.9073,
+    "timezone": "America/Chicago",
+    "activeRunways": [
+      "09C/27C",
+      "10L/28R"
+    ]
+  },
+  {
+    "code": "KATL",
+    "iata": "ATL",
+    "name": "Hartsfield-Jackson Atlanta",
+    "city": "Atlanta, GA",
+    "country": "United States",
+    "lat": 33.6407,
+    "lng": -84.4277,
+    "timezone": "America/New_York",
+    "activeRunways": [
+      "08L/26R",
+      "09R/27L"
+    ]
+  },
+  {
+    "code": "EGLL",
+    "iata": "LHR",
+    "name": "London Heathrow",
+    "city": "London",
+    "country": "United Kingdom",
+    "lat": 51.47,
+    "lng": -0.4543,
+    "timezone": "Europe/London",
+    "activeRunways": [
+      "09L/27R",
+      "09R/27L"
+    ]
+  },
+  {
+    "code": "EDDF",
+    "iata": "FRA",
+    "name": "Frankfurt am Main",
+    "city": "Frankfurt",
+    "country": "Germany",
+    "lat": 50.0379,
+    "lng": 8.5622,
+    "timezone": "Europe/Berlin",
+    "activeRunways": [
+      "07C/25C",
+      "07R/25L"
+    ]
+  }
+]

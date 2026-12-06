@@ -1,0 +1,609 @@
+﻿[
+    {
+        "id":  "RSK-001",
+        "type":  "risk",
+        "title":  "VOBL Convective Squall Arrival Delay \u0026 Gate A04 Overrun",
+        "category":  "weather",
+        "airport":  "VOBL",
+        "severity":  "critical",
+        "impact":  "high",
+        "probability":  88,
+        "score":  91,
+        "detectedSignals":  [
+                                {
+                                    "type":  "SIGMET Cell",
+                                    "source":  "NOAA / NEXRAD Sim",
+                                    "timestamp":  "2026-11-30T09:32:00Z",
+                                    "value":  "Echo tops 39,000 ft Â· 44 kt gusts"
+                                },
+                                {
+                                    "type":  "Arrival Holding",
+                                    "source":  "ACARS / ADS-B Sim",
+                                    "timestamp":  "2026-11-30T09:50:00Z",
+                                    "value":  "AS-104 entering CAMRN holding fix (+40m)"
+                                },
+                                {
+                                    "type":  "Stand Overlap",
+                                    "source":  "AODB Gate Sim",
+                                    "timestamp":  "2026-11-30T10:02:00Z",
+                                    "value":  "Gate A04 overlap 28 min with AS-208"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1001",
+                                 "FLT-1006",
+                                 "FLT-1019"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-BLR-A04",
+                               "GATE-BLR-A08"
+                           ],
+        "predictedOccurrence":  "2026-11-30T10:55:00Z",
+        "description":  "SIMULATED ASSESSMENT: A thunderstorm squall near Bengaluru is causing airborne holding for inbound B777 AS-104, pushing block-in into Gate A04\u0027s turnaround buffer for outbound AS-208.",
+        "consequences":  [
+                             "Gate A04 occupancy conflict of 28 minutes delaying AS-208 boarding",
+                             "High risk of misconnected passengers (34 pax) on AS-208 to VOMM",
+                             "Downstream tail rotation risk for AS-415 evening departure"
+                         ],
+        "suggestedActions":  [
+                                 "Reassign AS-208 (FLT-1006) or AS-104 (FLT-1001) to vacant Widebody Gate A08",
+                                 "Pre-position ramp tow crew at Terminal 4 to accelerate turnaround",
+                                 "Issue early passenger gate-change advisory via terminal FIDS"
+                             ],
+        "status":  "open",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-101",
+                               "timestamp":  "2026-11-30T09:35:00Z",
+                               "actor":  "Correlation Rule Engine (Simulated)",
+                               "action":  "detected",
+                               "note":  "Composite threshold exceeded due to convective cell + stand buffer \u003c 15 min."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-002",
+        "type":  "risk",
+        "title":  "Diversion Pressure on Inbound Flights to VOBL",
+        "category":  "airspace",
+        "airport":  "VOBL",
+        "severity":  "high",
+        "impact":  "high",
+        "probability":  76,
+        "score":  82,
+        "detectedSignals":  [
+                                {
+                                    "type":  "GDP Program",
+                                    "source":  "ATCSCC Advisory Sim",
+                                    "timestamp":  "2026-11-30T09:45:00Z",
+                                    "value":  "Edct average 38 min into N90 TRACON"
+                                },
+                                {
+                                    "type":  "Fuel Burn Telemetry",
+                                    "source":  "Flight Ops Dispatch Sim",
+                                    "timestamp":  "2026-11-30T10:05:00Z",
+                                    "value":  "AS-618 approaching alternate fuel margin"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1029",
+                                 "FLT-1004",
+                                 "FLT-1020"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-BLR-A08",
+                               "GATE-BLR-B19"
+                           ],
+        "predictedOccurrence":  "2026-11-30T11:30:00Z",
+        "description":  "SIMULATED ASSESSMENT: Extended holding is compressing alternate fuel margins for medium-haul arrivals into Bengaluru.",
+        "consequences":  [
+                             "Diversion of AS-618 to alternate ramp or delayed slot recovery",
+                             "Terminal 4 remote stand congestion if multiple widebodies arrive bunched"
+                         ],
+        "suggestedActions":  [
+                                 "Authorize early diversion recovery slot for AS-618",
+                                 "Reserve Gate A08 until 12:45Z for bunched arrivals"
+                             ],
+        "status":  "open",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-102",
+                               "timestamp":  "2026-11-30T09:50:00Z",
+                               "actor":  "Dispatch Monitor (Simulated)",
+                               "action":  "detected",
+                               "note":  "N90 arrival rate throttled by 32%."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-003",
+        "type":  "risk",
+        "title":  "VIDP De-icing Pad Queue \u0026 Gate C03 Turnaround Conflict",
+        "category":  "weather",
+        "airport":  "VIDP",
+        "severity":  "high",
+        "impact":  "high",
+        "probability":  83,
+        "score":  84,
+        "detectedSignals":  [
+                                {
+                                    "type":  "METAR Freezing Drizzle",
+                                    "source":  "AWOS VIDP Sim",
+                                    "timestamp":  "2026-11-30T09:10:00Z",
+                                    "value":  "-2C Â· -FZDZ Â· Type IV Fluid Active"
+                                },
+                                {
+                                    "type":  "De-icing Wait Time",
+                                    "source":  "Surface Surveillance Sim",
+                                    "timestamp":  "2026-11-30T10:12:00Z",
+                                    "value":  "Pad queue 24 min average"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1007",
+                                 "FLT-1012",
+                                 "FLT-1021"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-DEL-C03",
+                               "GATE-DEL-C07"
+                           ],
+        "predictedOccurrence":  "2026-11-30T11:36:00Z",
+        "description":  "SIMULATED ASSESSMENT: Freezing drizzle at Delhi is extending Type IV de-icing cycles, keeping AS-221 on Gate C03 past inbound AS-309\u0027s arrival.",
+        "consequences":  [
+                             "Gate C03 overlap of 22 minutes blocking inbound AS-309 from VABB",
+                             "Downstream departure delay for AS-452 to VOBL"
+                         ],
+        "suggestedActions":  [
+                                 "Re-route arriving AS-309 (FLT-1012) to available Gate C07",
+                                 "Pre-stage remote de-icing truck at Terminal 1 pad"
+                             ],
+        "status":  "open",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-103",
+                               "timestamp":  "2026-11-30T10:14:00Z",
+                               "actor":  "ORD Surface Ops (Simulated)",
+                               "action":  "detected",
+                               "note":  "De-icing cycle exceeded baseline by 19 min."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-004",
+        "type":  "risk",
+        "title":  "VOMM Low Visibility Spacing \u0026 Heavy Stand E02 Conflict",
+        "category":  "weather",
+        "airport":  "VOMM",
+        "severity":  "critical",
+        "impact":  "high",
+        "probability":  85,
+        "score":  88,
+        "detectedSignals":  [
+                                {
+                                    "type":  "RVR Visibility",
+                                    "source":  "LHR Met Office Sim",
+                                    "timestamp":  "2026-11-30T08:30:00Z",
+                                    "value":  "RVR 450m Â· LVP CAT III active"
+                                },
+                                {
+                                    "type":  "Heavy Stand Alert",
+                                    "source":  "HAL AODB Sim",
+                                    "timestamp":  "2026-11-30T09:40:00Z",
+                                    "value":  "A380 AS-318 delayed +45m on E02"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1013",
+                                 "FLT-1017",
+                                 "FLT-1014"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-MAA-E02",
+                               "GATE-MAA-E09"
+                           ],
+        "predictedOccurrence":  "2026-11-30T11:35:00Z",
+        "description":  "SIMULATED ASSESSMENT: Low visibility at Chennai is reducing landing rates, pushing A380 AS-318\u0027s turnaround on Stand E02 into AS-402\u0027s tow-in slot.",
+        "consequences":  [
+                             "Heavy A380 stand shortage at Terminal 5",
+                             "AS-325 diversion risk due to holding stack saturation"
+                         ],
+        "suggestedActions":  [
+                                 "Shift AS-402 tow-in to spare Heavy Stand E09",
+                                 "Coordinate local ATC flow control slot relief for long-haul flights"
+                             ],
+        "status":  "acknowledged",
+        "acknowledgedBy":  "D. Vance (Duty Ops Lead)",
+        "acknowledgedAt":  "2026-11-30T09:58:00Z",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-104a",
+                               "timestamp":  "2026-11-30T09:42:00Z",
+                               "actor":  "Correlation Rule Engine (Simulated)",
+                               "action":  "detected",
+                               "note":  "Stand E02 A380 conflict predicted."
+                           },
+                           {
+                               "id":  "AUD-104b",
+                               "timestamp":  "2026-11-30T09:58:00Z",
+                               "actor":  "D. Vance (Duty Ops Lead)",
+                               "action":  "acknowledged",
+                               "note":  "Coordinating tow tug move to Stand E09 with HAL apron control."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-005",
+        "type":  "risk",
+        "title":  "Flight Crew Duty Time (FDP) Margin Compression on AS-208",
+        "category":  "crew",
+        "airport":  "VOBL",
+        "severity":  "high",
+        "impact":  "high",
+        "probability":  69,
+        "score":  76,
+        "detectedSignals":  [
+                                {
+                                    "type":  "Crew Legality Check",
+                                    "source":  "Crew Tracking Sim",
+                                    "timestamp":  "2026-11-30T10:10:00Z",
+                                    "value":  "Cockpit crew FDP buffer down to 35 min"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1006",
+                                 "FLT-1001"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-BLR-A04"
+                           ],
+        "predictedOccurrence":  "2026-11-30T14:00:00Z",
+        "description":  "SIMULATED ASSESSMENT: If AS-208 departure slides beyond 14:15Z due to the Gate A04 turnaround overrun, the assigned relief captain approaches the applicable crew duty-time limit.",
+        "consequences":  [
+                             "Potential crew swap required, adding 75+ min delay",
+                             "Risk of long-haul slot cancellation at VOMM"
+                         ],
+        "suggestedActions":  [
+                                 "Place VOBL reserve B777 First Officer on hot standby",
+                                 "Expedite Gate A04/A08 turnaround to depart before 13:55Z"
+                             ],
+        "status":  "open",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-105",
+                               "timestamp":  "2026-11-30T10:11:00Z",
+                               "actor":  "Crew Legality Monitor (Simulated)",
+                               "action":  "detected",
+                               "note":  "FDP margin crossed 45-min alert threshold."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-006",
+        "type":  "event",
+        "title":  "APU Bleed Air Maintenance Advisory on Tail N774AS",
+        "category":  "technical",
+        "airport":  "VOBL",
+        "severity":  "medium",
+        "impact":  "medium",
+        "probability":  62,
+        "score":  64,
+        "detectedSignals":  [
+                                {
+                                    "type":  "ACARS Fault Msg",
+                                    "source":  "Aircraft Health Sim",
+                                    "timestamp":  "2026-11-30T09:18:00Z",
+                                    "value":  "EICAS Advisory: APU BLEED VALVE SLOW"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1001",
+                                 "FLT-1006"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-BLR-A04"
+                           ],
+        "predictedOccurrence":  "2026-11-30T11:10:00Z",
+        "description":  "SIMULATED ASSESSMENT: Inflight ACARS telemetry flagged a sluggish APU bleed valve on N774AS; external air start cart required on turnaround to prevent pushback delay.",
+        "consequences":  [
+                             "Adds 10-15 min ground equipment hookup during turnaround",
+                             "Compounds Gate A04 turnaround overrun if air cart is not pre-staged"
+                         ],
+        "suggestedActions":  [
+                                 "Pre-position high-pressure air start unit and ground power at arrival stand",
+                                 "Dispatch line maintenance avionics tech prior to blocks-on"
+                             ],
+        "status":  "open",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-106",
+                               "timestamp":  "2026-11-30T09:20:00Z",
+                               "actor":  "Line Maint Control (Simulated)",
+                               "action":  "detected",
+                               "note":  "ACARS fault code mapped to turnaround equipment requirement."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-007",
+        "type":  "risk",
+        "title":  "De-icing Glycol Supply Buffer Watch at VIDP",
+        "category":  "technical",
+        "airport":  "VIDP",
+        "severity":  "medium",
+        "impact":  "medium",
+        "probability":  54,
+        "score":  57,
+        "detectedSignals":  [
+                                {
+                                    "type":  "Tank Telemetry",
+                                    "source":  "Ramp Fuel \u0026 Fluid Sim",
+                                    "timestamp":  "2026-11-30T09:55:00Z",
+                                    "value":  "Type IV reserve at 38% capacity"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1007",
+                                 "FLT-1021",
+                                 "FLT-1033"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-DEL-C03",
+                               "GATE-DEL-C07"
+                           ],
+        "predictedOccurrence":  "2026-11-30T15:30:00Z",
+        "description":  "SIMULATED ASSESSMENT: Continuous freezing drizzle is accelerating glycol consumption across the de-icing pads; replenishment tanker dispatch is needed before the evening bank.",
+        "consequences":  [
+                             "Potential pad throughput slowdown after 16:00Z"
+                         ],
+        "suggestedActions":  [
+                                 "Schedule mid-afternoon Type IV glycol bowser refill",
+                                 "Consolidate de-icing sequences for outbound regional banks"
+                             ],
+        "status":  "open",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-107",
+                               "timestamp":  "2026-11-30T09:56:00Z",
+                               "actor":  "Ramp Logistics (Simulated)",
+                               "action":  "detected",
+                               "note":  "Tank telemetry dipped below 40% winter ops mark."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-008",
+        "type":  "event",
+        "title":  "Long-haul Jetstream Turbulence Rerouting",
+        "category":  "airspace",
+        "airport":  "VOMM",
+        "severity":  "medium",
+        "impact":  "medium",
+        "probability":  71,
+        "score":  66,
+        "detectedSignals":  [
+                                {
+                                    "type":  "SIGWX Chart",
+                                    "source":  "Shanwick / Gander Sim",
+                                    "timestamp":  "2026-11-30T08:15:00Z",
+                                    "value":  "Moderate-Severe CAT FL340-FL390 Track C"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1014",
+                                 "FLT-1026",
+                                 "FLT-1017"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-MAA-E02",
+                               "GATE-MAA-E09"
+                           ],
+        "predictedOccurrence":  "2026-11-30T13:15:00Z",
+        "description":  "SIMULATED ASSESSMENT: Clear-air turbulence along a long-haul route is prompting westbound flights to request track deviations, adding 14 minutes of flight time.",
+        "consequences":  [
+                             "Minor fuel burn increase and delayed westbound arrival predictions"
+                         ],
+        "suggestedActions":  [
+                                 "Update dispatch flight plans for AS-402 and AS-604 to NAT Track D"
+                             ],
+        "status":  "acknowledged",
+        "acknowledgedBy":  "M. Kowalski (Oceanic Dispatch)",
+        "acknowledgedAt":  "2026-11-30T09:12:00Z",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-108",
+                               "timestamp":  "2026-11-30T09:12:00Z",
+                               "actor":  "M. Kowalski (Oceanic Dispatch)",
+                               "action":  "acknowledged",
+                               "note":  "Re-filed Track D routes for afternoon departures."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-009",
+        "type":  "risk",
+        "title":  "VABB Gusty Crosswind Runway Sequencing Compression",
+        "category":  "weather",
+        "airport":  "VABB",
+        "severity":  "low",
+        "impact":  "low",
+        "probability":  42,
+        "score":  38,
+        "detectedSignals":  [
+                                {
+                                    "type":  "Crosswind Sensor",
+                                    "source":  "ATL ASOS Sim",
+                                    "timestamp":  "2026-11-30T09:30:00Z",
+                                    "value":  "275 deg at 16G24 kts"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1010",
+                                 "FLT-1011",
+                                 "FLT-1022"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-BOM-D11",
+                               "GATE-BOM-D14"
+                           ],
+        "predictedOccurrence":  "2026-11-30T12:30:00Z",
+        "description":  "SIMULATED ASSESSMENT: Moderate crosswind gusts near Mumbai are within the scenario\u0027s operational limits, requiring minor spacing buffers during the midday push.",
+        "consequences":  [
+                             "5-10 minute departure queue variance during peak bank"
+                         ],
+        "suggestedActions":  [
+                                 "Monitor ASOS gust trend every 30 minutes"
+                             ],
+        "status":  "resolved",
+        "acknowledgedBy":  "S. Nair (ATL Tower Liaison)",
+        "acknowledgedAt":  "2026-11-30T10:05:00Z",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-109",
+                               "timestamp":  "2026-11-30T10:05:00Z",
+                               "actor":  "S. Nair (ATL Tower Liaison)",
+                               "action":  "resolved",
+                               "note":  "Runway configuration steady; no stand delays observed."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-010",
+        "type":  "risk",
+        "title":  "Cabin Crew Rest Rotation Gap on Concourse D Turnaround",
+        "category":  "crew",
+        "airport":  "VABB",
+        "severity":  "medium",
+        "impact":  "medium",
+        "probability":  58,
+        "score":  55,
+        "detectedSignals":  [
+                                {
+                                    "type":  "Inbound Crew Late",
+                                    "source":  "Crew Roster Sim",
+                                    "timestamp":  "2026-11-30T10:05:00Z",
+                                    "value":  "2 flight attendants arriving late on connecting leg"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1011",
+                                 "FLT-1022"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-BOM-D14"
+                           ],
+        "predictedOccurrence":  "2026-11-30T11:25:00Z",
+        "description":  "SIMULATED ASSESSMENT: Two cabin crew members for AS-295 are arriving on a slightly delayed feeder flight, compressing minimum boarding lead time.",
+        "consequences":  [
+                             "10-15 minute boarding delay on Gate D14"
+                         ],
+        "suggestedActions":  [
+                                 "Assign Concourse D standby cabin crew if feeder flight slides past 11:05Z"
+                             ],
+        "status":  "open",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-110",
+                               "timestamp":  "2026-11-30T10:06:00Z",
+                               "actor":  "Crew Scheduling Sim",
+                               "action":  "detected",
+                               "note":  "Connection buffer reduced to 22 min."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-011",
+        "type":  "event",
+        "title":  "VOHS Slot Adherence Window Check for Afternoon Bank",
+        "category":  "airspace",
+        "airport":  "VOHS",
+        "severity":  "low",
+        "impact":  "low",
+        "probability":  28,
+        "score":  26,
+        "detectedSignals":  [
+                                {
+                                    "type":  "CTOT Monitor",
+                                    "source":  "EUROCONTROL Sim",
+                                    "timestamp":  "2026-11-30T09:50:00Z",
+                                    "value":  "All outbound CTOTs within +/- 5 min tolerance"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1016",
+                                 "FLT-1018",
+                                 "FLT-1030"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-HYD-F05",
+                               "GATE-HYD-F10"
+                           ],
+        "predictedOccurrence":  "2026-11-30T16:45:00Z",
+        "description":  "SIMULATED ASSESSMENT: Hyderabad slot adherence remains nominal in this scenario, with low probability of tactical flow regulation.",
+        "consequences":  [
+                             "Minimal operational impact expected"
+                         ],
+        "suggestedActions":  [
+                                 "Maintain standard pushback readiness at Terminal 1 \u0026 2"
+                             ],
+        "status":  "resolved",
+        "acknowledgedBy":  "H. Becker (FRA Duty Mgr)",
+        "acknowledgedAt":  "2026-11-30T10:00:00Z",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-111",
+                               "timestamp":  "2026-11-30T10:00:00Z",
+                               "actor":  "H. Becker (FRA Duty Mgr)",
+                               "action":  "resolved",
+                               "note":  "Confirmed nominal status."
+                           }
+                       ]
+    },
+    {
+        "id":  "RSK-012",
+        "type":  "risk",
+        "title":  "Baggage Tug Telemetry Fault Impacting Turnarounds",
+        "category":  "technical",
+        "airport":  "VOBL",
+        "severity":  "medium",
+        "impact":  "medium",
+        "probability":  64,
+        "score":  61,
+        "detectedSignals":  [
+                                {
+                                    "type":  "GSE Fleet Tracker",
+                                    "source":  "Ramp Telemetry Sim",
+                                    "timestamp":  "2026-11-30T10:08:00Z",
+                                    "value":  "2 electric loaders offline at T5"
+                                }
+                            ],
+        "relatedFlightIds":  [
+                                 "FLT-1002",
+                                 "FLT-1015",
+                                 "FLT-1003"
+                             ],
+        "relatedGateIds":  [
+                               "GATE-BLR-B12",
+                               "GATE-BLR-B19"
+                           ],
+        "predictedOccurrence":  "2026-11-30T12:00:00Z",
+        "description":  "SIMULATED ASSESSMENT: Reduced belt-loader availability at Bengaluru may extend narrowbody baggage transfer cycles for AS-118 / AS-334.",
+        "consequences":  [
+                             "Potential 10-minute turnaround creep on Gate B12"
+                         ],
+        "suggestedActions":  [
+                                 "Reallocate diesel standby belt loader from Concourse A"
+                             ],
+        "status":  "open",
+        "auditTrail":  [
+                           {
+                               "id":  "AUD-112",
+                               "timestamp":  "2026-11-30T10:09:00Z",
+                               "actor":  "GSE Fleet Monitor (Simulated)",
+                               "action":  "detected",
+                               "note":  "T5 loader ratio dropped below target threshold."
+                           }
+                       ]
+    }
+]
+

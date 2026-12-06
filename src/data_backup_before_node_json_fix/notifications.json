@@ -1,0 +1,97 @@
+﻿[
+    {
+        "id":  "NOTIF-01",
+        "title":  "Gate A04 Conflict Predicted (VOBL)",
+        "message":  "Simulated AS-104 arrival overrun overlaps AS-208 prep window by 28 min. Spare widebody Gate A08 available.",
+        "severity":  "critical",
+        "airport":  "VOBL",
+        "linkedRiskId":  "RSK-001",
+        "linkedFlightId":  "FLT-1001",
+        "linkedGateId":  "GATE-BLR-A04",
+        "createdAt":  "2026-11-30T10:02:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-02",
+        "title":  "Severe Thunderstorm Advisory (VOBL)",
+        "message":  "Simulated convective squall near Bengaluru airport; gusts to 44 kts may affect arrivals and spacing.",
+        "severity":  "critical",
+        "airport":  "VOBL",
+        "linkedRiskId":  "RSK-001",
+        "createdAt":  "2026-11-30T09:35:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-03",
+        "title":  "VOMM Low Visibility CAT III Active",
+        "message":  "Simulated RVR of 450 m causes arrival spacing delays; Stand E02 A380 overlap flagged for AS-318 / AS-402.",
+        "severity":  "high",
+        "airport":  "VOMM",
+        "linkedRiskId":  "RSK-004",
+        "linkedGateId":  "GATE-MAA-E02",
+        "createdAt":  "2026-11-30T09:41:00Z",
+        "acknowledgedBy":  "D. Vance (Duty Ops Lead)",
+        "acknowledgedAt":  "2026-11-30T09:58:00Z"
+    },
+    {
+        "id":  "NOTIF-04",
+        "title":  "VIDP De-icing Queue Delay (+24m)",
+        "message":  "Simulated freezing drizzle extends Type IV pad cycle; Gate C03 overlap predicted for AS-309.",
+        "severity":  "high",
+        "airport":  "VIDP",
+        "linkedRiskId":  "RSK-003",
+        "linkedFlightId":  "FLT-1007",
+        "linkedGateId":  "GATE-DEL-C03",
+        "createdAt":  "2026-11-30T10:14:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-05",
+        "title":  "AS-618 Diversion Flagged (VOBL)",
+        "message":  "Simulated inbound AS-618 diverted to alternate approach holding due to air traffic congestion.",
+        "severity":  "high",
+        "airport":  "VOBL",
+        "linkedRiskId":  "RSK-002",
+        "linkedFlightId":  "FLT-1029",
+        "createdAt":  "2026-11-30T10:18:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-06",
+        "title":  "Crew FDP Margin Watch - AS-208",
+        "message":  "Cockpit duty buffer compressed to 35 min if VOBL Gate A04 turnaround slips past 14:00Z.",
+        "severity":  "medium",
+        "airport":  "VOBL",
+        "linkedRiskId":  "RSK-005",
+        "linkedFlightId":  "FLT-1006",
+        "createdAt":  "2026-11-30T10:11:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-07",
+        "title":  "VOHS Afternoon CTOT Slot Check Nominal",
+        "message":  "Simulated Hyderabad outbound slots currently within +/- 5 min adherence window.",
+        "severity":  "low",
+        "airport":  "VOHS",
+        "linkedRiskId":  "RSK-011",
+        "createdAt":  "2026-11-30T09:52:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-08",
+        "title":  "VABB Crosswind Advisory Update",
+        "message":  "Simulated runway gusts steady at 24 kts; parallel sequencing running within nominal buffer.",
+        "severity":  "low",
+        "airport":  "VABB",
+        "linkedRiskId":  "RSK-009",
+        "createdAt":  "2026-11-30T09:45:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    }
+]

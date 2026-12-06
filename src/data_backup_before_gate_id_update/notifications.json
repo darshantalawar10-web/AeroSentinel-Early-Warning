@@ -1,0 +1,97 @@
+﻿[
+    {
+        "id":  "NOTIF-01",
+        "title":  "Gate A04 Conflict Predicted (KJFK)",
+        "message":  "AS-104 arrival overrun overlaps AS-208 prep window by 28 min. Spare Widebody Gate A08 available.",
+        "severity":  "critical",
+        "airport":  "VOBL",
+        "linkedRiskId":  "RSK-001",
+        "linkedFlightId":  "FLT-1001",
+        "linkedGateId":  "GATE-JFK-A04",
+        "createdAt":  "2026-11-30T10:02:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-02",
+        "title":  "Severe Thunderstorm Advisory (KJFK)",
+        "message":  "Convective squall line 18 nm SW of KJFK; gusts to 44 kts impacting Runway 04L/22R arrivals.",
+        "severity":  "critical",
+        "airport":  "VOBL",
+        "linkedRiskId":  "RSK-001",
+        "createdAt":  "2026-11-30T09:35:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-03",
+        "title":  "EGLL Low Visibility CAT III Active",
+        "message":  "RVR 450m causing arrival spacing delays; Stand E02 A380 overlap flagged for AS-318 / AS-402.",
+        "severity":  "high",
+        "airport":  "VOMM",
+        "linkedRiskId":  "RSK-004",
+        "linkedGateId":  "GATE-LHR-E02",
+        "createdAt":  "2026-11-30T09:41:00Z",
+        "acknowledgedBy":  "D. Vance (Duty Ops Lead)",
+        "acknowledgedAt":  "2026-11-30T09:58:00Z"
+    },
+    {
+        "id":  "NOTIF-04",
+        "title":  "KORD De-icing Queue Delay (+24m)",
+        "message":  "Freezing drizzle extending Type IV pad cycle; Gate C03 overlap predicted for AS-309.",
+        "severity":  "high",
+        "airport":  "VIDP",
+        "linkedRiskId":  "RSK-003",
+        "linkedFlightId":  "FLT-1007",
+        "linkedGateId":  "GATE-ORD-C03",
+        "createdAt":  "2026-11-30T10:14:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-05",
+        "title":  "AS-618 Diversion Flagged (KJFK)",
+        "message":  "Inbound AS-618 diverted to alternate approach holding due to N90 TRACON congestion.",
+        "severity":  "high",
+        "airport":  "VOBL",
+        "linkedRiskId":  "RSK-002",
+        "linkedFlightId":  "FLT-1029",
+        "createdAt":  "2026-11-30T10:18:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-06",
+        "title":  "Crew FDP Margin Watch â€” AS-208",
+        "message":  "Cockpit duty buffer compressed to 35 min if KJFK Gate A04 turnaround slips past 14:00Z.",
+        "severity":  "medium",
+        "airport":  "VOBL",
+        "linkedRiskId":  "RSK-005",
+        "linkedFlightId":  "FLT-1006",
+        "createdAt":  "2026-11-30T10:11:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-07",
+        "title":  "EDDF Afternoon CTOT Slot Check Nominal",
+        "message":  "Frankfurt Terminal 1 \u0026 2 outbound slots currently within +/- 5 min adherence window.",
+        "severity":  "low",
+        "airport":  "VOHS",
+        "linkedRiskId":  "RSK-011",
+        "createdAt":  "2026-11-30T09:52:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    },
+    {
+        "id":  "NOTIF-08",
+        "title":  "KATL Crosswind Advisory Update",
+        "message":  "Runway gusts steady at 24 kts; parallel sequencing running within nominal buffer.",
+        "severity":  "low",
+        "airport":  "VABB",
+        "linkedRiskId":  "RSK-009",
+        "createdAt":  "2026-11-30T09:45:00Z",
+        "acknowledgedBy":  null,
+        "acknowledgedAt":  null
+    }
+]

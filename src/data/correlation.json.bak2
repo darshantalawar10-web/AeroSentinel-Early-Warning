@@ -1,0 +1,369 @@
+﻿{
+    "nodes":  [
+                  {
+                      "id":  "N-WX-VOBL",
+                      "nodeType":  "weather",
+                      "label":  "Bengaluru Convective Squall",
+                      "subtitle":  "WX-VOBL-01 Â· Gusts 44 kts",
+                      "airport":  "VOBL",
+                      "severity":  "critical",
+                      "linkedEntityId":  "WX-VOBL-01",
+                      "position":  {
+                                       "x":  40,
+                                       "y":  140
+                                   },
+                      "metrics":  {
+                                      "Precip":  "24.5 mm/hr",
+                                      "Visibility":  "3.2 km",
+                                      "Rwy":  "04L/22R"
+                                  }
+                  },
+                  {
+                      "id":  "N-FLT-1001",
+                      "nodeType":  "flight",
+                      "label":  "Flight AS-104 (Inbound)",
+                      "subtitle":  "VOMM â†’ VOBL Â· +40 min delay",
+                      "airport":  "VOBL",
+                      "severity":  "high",
+                      "linkedEntityId":  "FLT-1001",
+                      "position":  {
+                                       "x":  340,
+                                       "y":  40
+                                   },
+                      "metrics":  {
+                                      "Aircraft":  "B777-300ER",
+                                      "ETA":  "10:55Z",
+                                      "Gate":  "A04"
+                                  }
+                  },
+                  {
+                      "id":  "N-FLT-1029",
+                      "nodeType":  "flight",
+                      "label":  "Flight AS-618 (Diverted)",
+                      "subtitle":  "VIDP â†’ VOBL Â· +35 min delay",
+                      "airport":  "VOBL",
+                      "severity":  "high",
+                      "linkedEntityId":  "FLT-1029",
+                      "position":  {
+                                       "x":  340,
+                                       "y":  240
+                                   },
+                      "metrics":  {
+                                      "Aircraft":  "A321neo",
+                                      "Status":  "Diverted",
+                                      "Gate":  "A08"
+                                  }
+                  },
+                  {
+                      "id":  "N-RISK-APU",
+                      "nodeType":  "risk",
+                      "label":  "APU Bleed Valve Advisory",
+                      "subtitle":  "RSK-006 Ã‚Â· Tail N774AS",
+                      "airport":  "VOBL",
+                      "severity":  "medium",
+                      "linkedEntityId":  "RSK-006",
+                      "position":  {
+                                       "x":  340,
+                                       "y":  -110
+                                   },
+                      "metrics":  {
+                                      "Impact":  "+15m ground air",
+                                      "Prob":  "62%"
+                                  }
+                  },
+                  {
+                      "id":  "N-GATE-A04",
+                      "nodeType":  "gate",
+                      "label":  "Gate A04 Occupancy Conflict",
+                      "subtitle":  "Terminal 4 Ã‚Â· 28 min overlap",
+                      "airport":  "VOBL",
+                      "severity":  "critical",
+                      "linkedEntityId":  "GATE-BLR-A04",
+                      "position":  {
+                                       "x":  660,
+                                       "y":  60
+                                   },
+                      "metrics":  {
+                                      "Overlap":  "28 min",
+                                      "Capacity":  "Widebody"
+                                  }
+                  },
+                  {
+                      "id":  "N-FLT-1006",
+                      "nodeType":  "flight",
+                      "label":  "Flight AS-208 (Outbound)",
+                      "subtitle":  "VOBL â†’ VOMM Â· +30 min delay",
+                      "airport":  "VOBL",
+                      "severity":  "high",
+                      "linkedEntityId":  "FLT-1006",
+                      "position":  {
+                                       "x":  970,
+                                       "y":  40
+                                   },
+                      "metrics":  {
+                                      "ETD":  "13:45Z",
+                                      "Pax":  "318"
+                                  }
+                  },
+                  {
+                      "id":  "N-RISK-CREW",
+                      "nodeType":  "risk",
+                      "label":  "Crew FDP Margin Alert",
+                      "subtitle":  "RSK-005 Ã‚Â· 35 min buffer",
+                      "airport":  "VOBL",
+                      "severity":  "high",
+                      "linkedEntityId":  "RSK-005",
+                      "position":  {
+                                       "x":  970,
+                                       "y":  210
+                                   },
+                      "metrics":  {
+                                      "Score":  "76/100",
+                                      "Prob":  "69%"
+                                  }
+                  },
+                  {
+                      "id":  "N-DISP-JFK",
+                      "nodeType":  "disruption",
+                      "label":  "Bengaluru Bank Disruption",
+                      "subtitle":  "RSK-001 Ã‚Â· Cascade Risk",
+                      "airport":  "VOBL",
+                      "severity":  "critical",
+                      "linkedEntityId":  "RSK-001",
+                      "position":  {
+                                       "x":  1270,
+                                       "y":  115
+                                   },
+                      "metrics":  {
+                                      "Flights Affected":  "3",
+                                      "Est. Cascade":  "115 min"
+                                  }
+                  },
+                  {
+                      "id":  "N-WX-ORD",
+                      "nodeType":  "weather",
+                      "label":  "Delhi Freezing Drizzle",
+                      "subtitle":  "WX-ORD-02 Ã‚Â· Type IV Icing",
+                      "airport":  "VIDP",
+                      "severity":  "high",
+                      "linkedEntityId":  "WX-ORD-02",
+                      "position":  {
+                                       "x":  40,
+                                       "y":  420
+                                   },
+                      "metrics":  {
+                                      "Temp":  "-2Ã‚Â°C",
+                                      "Pad Queue":  "24 min"
+                                  }
+                  },
+                  {
+                      "id":  "N-FLT-1007",
+                      "nodeType":  "flight",
+                      "label":  "Flight AS-221 (De-icing Hold)",
+                      "subtitle":  "VIDP â†’ VABB Â· +38 min delay",
+                      "airport":  "VIDP",
+                      "severity":  "high",
+                      "linkedEntityId":  "FLT-1007",
+                      "position":  {
+                                       "x":  340,
+                                       "y":  420
+                                   },
+                      "metrics":  {
+                                      "Gate":  "C03",
+                                      "ETD":  "11:55Z"
+                                  }
+                  },
+                  {
+                      "id":  "N-GATE-C03",
+                      "nodeType":  "gate",
+                      "label":  "Gate C03 Turnaround Overlap",
+                      "subtitle":  "Terminal 1 Ã‚Â· 22 min overlap",
+                      "airport":  "VIDP",
+                      "severity":  "high",
+                      "linkedEntityId":  "GATE-DEL-C03",
+                      "position":  {
+                                       "x":  660,
+                                       "y":  420
+                                   },
+                      "metrics":  {
+                                      "Inbound":  "AS-309",
+                                      "Spare":  "Gate C07"
+                                  }
+                  },
+                  {
+                      "id":  "N-FLT-1012",
+                      "nodeType":  "flight",
+                      "label":  "Flight AS-309 (Inbound Hold)",
+                      "subtitle":  "VABB â†’ VIDP Â· +22 min delay",
+                      "airport":  "VIDP",
+                      "severity":  "medium",
+                      "linkedEntityId":  "FLT-1012",
+                      "position":  {
+                                       "x":  970,
+                                       "y":  420
+                                   },
+                      "metrics":  {
+                                      "ETA":  "11:58Z",
+                                      "Pax":  "149"
+                                  }
+                  },
+                  {
+                      "id":  "N-WX-LHR",
+                      "nodeType":  "weather",
+                      "label":  "Chennai Dense Radiation Fog",
+                      "subtitle":  "WX-LHR-03 Ã‚Â· CAT III LVP",
+                      "airport":  "VOMM",
+                      "severity":  "high",
+                      "linkedEntityId":  "WX-LHR-03",
+                      "position":  {
+                                       "x":  40,
+                                       "y":  640
+                                   },
+                      "metrics":  {
+                                      "RVR":  "450 m",
+                                      "Rate":  "30 mvts/hr"
+                                  }
+                  },
+                  {
+                      "id":  "N-FLT-1013",
+                      "nodeType":  "flight",
+                      "label":  "Flight AS-318 (A380 Holding)",
+                      "subtitle":  "VOBL â†’ VOMM Â· +45 min delay",
+                      "airport":  "VOMM",
+                      "severity":  "high",
+                      "linkedEntityId":  "FLT-1013",
+                      "position":  {
+                                       "x":  340,
+                                       "y":  640
+                                   },
+                      "metrics":  {
+                                      "Stand":  "E02",
+                                      "Pax":  "448"
+                                  }
+                  },
+                  {
+                      "id":  "N-GATE-E02",
+                      "nodeType":  "gate",
+                      "label":  "Stand E02 Heavy Conflict",
+                      "subtitle":  "Terminal 5 Ã‚Â· A380 Tow Overlap",
+                      "airport":  "VOMM",
+                      "severity":  "critical",
+                      "linkedEntityId":  "GATE-MAA-E02",
+                      "position":  {
+                                       "x":  660,
+                                       "y":  640
+                                   },
+                      "metrics":  {
+                                      "Conflict":  "AS-402",
+                                      "Spare":  "Stand E09"
+                                  }
+                  }
+              ],
+    "edges":  [
+                  {
+                      "id":  "E-01",
+                      "source":  "N-WX-VOBL",
+                      "target":  "N-FLT-1001",
+                      "relationType":  "delays",
+                      "strength":  0.92,
+                      "label":  "Holding +40m"
+                  },
+                  {
+                      "id":  "E-02",
+                      "source":  "N-WX-VOBL",
+                      "target":  "N-FLT-1029",
+                      "relationType":  "triggers",
+                      "strength":  0.84,
+                      "label":  "TRACON Diversion"
+                  },
+                  {
+                      "id":  "E-03",
+                      "source":  "N-RISK-APU",
+                      "target":  "N-GATE-A04",
+                      "relationType":  "cascades_to",
+                      "strength":  0.65,
+                      "label":  "Air Start Delay"
+                  },
+                  {
+                      "id":  "E-04",
+                      "source":  "N-FLT-1001",
+                      "target":  "N-GATE-A04",
+                      "relationType":  "conflicts_with",
+                      "strength":  0.95,
+                      "label":  "28m Gate Overrun"
+                  },
+                  {
+                      "id":  "E-05",
+                      "source":  "N-GATE-A04",
+                      "target":  "N-FLT-1006",
+                      "relationType":  "delays",
+                      "strength":  0.89,
+                      "label":  "Boarding Hold"
+                  },
+                  {
+                      "id":  "E-06",
+                      "source":  "N-GATE-A04",
+                      "target":  "N-RISK-CREW",
+                      "relationType":  "triggers",
+                      "strength":  0.74,
+                      "label":  "FDP Compression"
+                  },
+                  {
+                      "id":  "E-07",
+                      "source":  "N-FLT-1006",
+                      "target":  "N-DISP-JFK",
+                      "relationType":  "cascades_to",
+                      "strength":  0.88,
+                      "label":  "Downstream Slot"
+                  },
+                  {
+                      "id":  "E-08",
+                      "source":  "N-RISK-CREW",
+                      "target":  "N-DISP-JFK",
+                      "relationType":  "cascades_to",
+                      "strength":  0.79,
+                      "label":  "Crew Timeout Risk"
+                  },
+                  {
+                      "id":  "E-09",
+                      "source":  "N-WX-ORD",
+                      "target":  "N-FLT-1007",
+                      "relationType":  "delays",
+                      "strength":  0.86,
+                      "label":  "De-icing +24m"
+                  },
+                  {
+                      "id":  "E-10",
+                      "source":  "N-FLT-1007",
+                      "target":  "N-GATE-C03",
+                      "relationType":  "conflicts_with",
+                      "strength":  0.83,
+                      "label":  "Pad Hold Overrun"
+                  },
+                  {
+                      "id":  "E-11",
+                      "source":  "N-GATE-C03",
+                      "target":  "N-FLT-1012",
+                      "relationType":  "delays",
+                      "strength":  0.81,
+                      "label":  "Ramp Wait +22m"
+                  },
+                  {
+                      "id":  "E-12",
+                      "source":  "N-WX-LHR",
+                      "target":  "N-FLT-1013",
+                      "relationType":  "delays",
+                      "strength":  0.88,
+                      "label":  "CAT III Spacing"
+                  },
+                  {
+                      "id":  "E-13",
+                      "source":  "N-FLT-1013",
+                      "target":  "N-GATE-E02",
+                      "relationType":  "conflicts_with",
+                      "strength":  0.90,
+                      "label":  "Heavy Stand Lock"
+                  }
+              ]
+}
+

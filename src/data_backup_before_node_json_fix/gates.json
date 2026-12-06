@@ -1,0 +1,395 @@
+﻿[
+    {
+        "id":  "GATE-BLR-A04",
+        "code":  "A04",
+        "airport":  "VOBL",
+        "terminal":  "Terminal 4",
+        "status":  "conflict",
+        "assignedFlightId":  "FLT-1001",
+        "capacity":  "Widebody",
+        "hasConflict":  true,
+        "conflictReason":  "Arrival overrun of AS-104 overlaps scheduled departure prep for AS-208 by 28 min.",
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1001",
+                             "flightNumber":  "AS-104",
+                             "start":  "2026-11-30T10:15:00Z",
+                             "end":  "2026-11-30T11:45:00Z",
+                             "estimatedStart":  "2026-11-30T10:55:00Z",
+                             "estimatedEnd":  "2026-11-30T12:25:00Z",
+                             "isConflict":  true
+                         },
+                         {
+                             "flightId":  "FLT-1006",
+                             "flightNumber":  "AS-208",
+                             "start":  "2026-11-30T11:55:00Z",
+                             "end":  "2026-11-30T13:30:00Z",
+                             "estimatedStart":  "2026-11-30T11:57:00Z",
+                             "estimatedEnd":  "2026-11-30T13:45:00Z",
+                             "isConflict":  true
+                         },
+                         {
+                             "flightId":  "FLT-1019",
+                             "flightNumber":  "AS-415",
+                             "start":  "2026-11-30T14:30:00Z",
+                             "end":  "2026-11-30T16:10:00Z",
+                             "estimatedStart":  "2026-11-30T14:30:00Z",
+                             "estimatedEnd":  "2026-11-30T16:10:00Z"
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T08:10:00Z",
+                            "flightNumber":  "AS-088",
+                            "action":  "Departed on schedule",
+                            "operator":  "Gate Ops Auto"
+                        },
+                        {
+                            "timestamp":  "2026-11-30T10:42:00Z",
+                            "flightNumber":  "AS-104",
+                            "action":  "Inbound delay flagged (+40m)",
+                            "operator":  "Surface Mgmt"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-BLR-A08",
+        "code":  "A08",
+        "airport":  "VOBL",
+        "terminal":  "Terminal 4",
+        "status":  "free",
+        "assignedFlightId":  null,
+        "capacity":  "Widebody",
+        "hasConflict":  false,
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1024",
+                             "flightNumber":  "AS-512",
+                             "start":  "2026-11-30T14:15:00Z",
+                             "end":  "2026-11-30T15:50:00Z",
+                             "estimatedStart":  "2026-11-30T14:15:00Z",
+                             "estimatedEnd":  "2026-11-30T15:50:00Z"
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T09:50:00Z",
+                            "flightNumber":  "AS-102",
+                            "action":  "Cleared ramp \u0026 jetbridge",
+                            "operator":  "Ramp Lead M. Reyes"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-BLR-B12",
+        "code":  "B12",
+        "airport":  "VOBL",
+        "terminal":  "Terminal 5",
+        "status":  "turnaround",
+        "assignedFlightId":  "FLT-1002",
+        "capacity":  "Narrowbody",
+        "hasConflict":  false,
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1002",
+                             "flightNumber":  "AS-118",
+                             "start":  "2026-11-30T09:40:00Z",
+                             "end":  "2026-11-30T11:15:00Z",
+                             "estimatedStart":  "2026-11-30T09:45:00Z",
+                             "estimatedEnd":  "2026-11-30T11:25:00Z"
+                         },
+                         {
+                             "flightId":  "FLT-1015",
+                             "flightNumber":  "AS-334",
+                             "start":  "2026-11-30T12:10:00Z",
+                             "end":  "2026-11-30T13:40:00Z",
+                             "estimatedStart":  "2026-11-30T12:10:00Z",
+                             "estimatedEnd":  "2026-11-30T13:40:00Z"
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T09:45:00Z",
+                            "flightNumber":  "AS-118",
+                            "action":  "Blocks on; fueling active",
+                            "operator":  "Ramp Team 4"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-BLR-B19",
+        "code":  "B19",
+        "airport":  "VOBL",
+        "terminal":  "Terminal 5",
+        "status":  "occupied",
+        "assignedFlightId":  "FLT-1003",
+        "capacity":  "Narrowbody",
+        "hasConflict":  false,
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1003",
+                             "flightNumber":  "AS-142",
+                             "start":  "2026-11-30T10:30:00Z",
+                             "end":  "2026-11-30T12:00:00Z",
+                             "estimatedStart":  "2026-11-30T10:30:00Z",
+                             "estimatedEnd":  "2026-11-30T12:00:00Z"
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T10:28:00Z",
+                            "flightNumber":  "AS-142",
+                            "action":  "Boarding commenced",
+                            "operator":  "Gate Agent K. Patel"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-DEL-C03",
+        "code":  "C03",
+        "airport":  "VIDP",
+        "terminal":  "Terminal 1",
+        "status":  "conflict",
+        "assignedFlightId":  "FLT-1007",
+        "capacity":  "Narrowbody",
+        "hasConflict":  true,
+        "conflictReason":  "De-icing hold extends AS-221 occupancy into AS-309 boarding window (+22m overlap).",
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1007",
+                             "flightNumber":  "AS-221",
+                             "start":  "2026-11-30T10:00:00Z",
+                             "end":  "2026-11-30T11:20:00Z",
+                             "estimatedStart":  "2026-11-30T10:05:00Z",
+                             "estimatedEnd":  "2026-11-30T11:58:00Z",
+                             "isConflict":  true
+                         },
+                         {
+                             "flightId":  "FLT-1012",
+                             "flightNumber":  "AS-309",
+                             "start":  "2026-11-30T11:36:00Z",
+                             "end":  "2026-11-30T13:05:00Z",
+                             "estimatedStart":  "2026-11-30T11:36:00Z",
+                             "estimatedEnd":  "2026-11-30T13:25:00Z",
+                             "isConflict":  true
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T10:15:00Z",
+                            "flightNumber":  "AS-221",
+                            "action":  "De-icing pad queue delay",
+                            "operator":  "ORD Ramp Control"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-DEL-C07",
+        "code":  "C07",
+        "airport":  "VIDP",
+        "terminal":  "Terminal 1",
+        "status":  "free",
+        "assignedFlightId":  null,
+        "capacity":  "Narrowbody",
+        "hasConflict":  false,
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1025",
+                             "flightNumber":  "AS-520",
+                             "start":  "2026-11-30T15:00:00Z",
+                             "end":  "2026-11-30T16:30:00Z",
+                             "estimatedStart":  "2026-11-30T15:00:00Z",
+                             "estimatedEnd":  "2026-11-30T16:30:00Z"
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T09:15:00Z",
+                            "flightNumber":  "AS-190",
+                            "action":  "Pushed back clean",
+                            "operator":  "ORD Ramp Control"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-BOM-D11",
+        "code":  "D11",
+        "airport":  "VABB",
+        "terminal":  "Concourse D",
+        "status":  "occupied",
+        "assignedFlightId":  "FLT-1010",
+        "capacity":  "Narrowbody",
+        "hasConflict":  false,
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1010",
+                             "flightNumber":  "AS-280",
+                             "start":  "2026-11-30T10:40:00Z",
+                             "end":  "2026-11-30T12:15:00Z",
+                             "estimatedStart":  "2026-11-30T10:40:00Z",
+                             "estimatedEnd":  "2026-11-30T12:15:00Z"
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T10:35:00Z",
+                            "flightNumber":  "AS-280",
+                            "action":  "Jetbridge docked",
+                            "operator":  "ATL Ops"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-BOM-D14",
+        "code":  "D14",
+        "airport":  "VABB",
+        "terminal":  "Concourse D",
+        "status":  "turnaround",
+        "assignedFlightId":  "FLT-1011",
+        "capacity":  "Widebody",
+        "hasConflict":  false,
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1011",
+                             "flightNumber":  "AS-295",
+                             "start":  "2026-11-30T09:50:00Z",
+                             "end":  "2026-11-30T11:30:00Z",
+                             "estimatedStart":  "2026-11-30T09:55:00Z",
+                             "estimatedEnd":  "2026-11-30T11:40:00Z"
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T10:02:00Z",
+                            "flightNumber":  "AS-295",
+                            "action":  "Baggage offload complete",
+                            "operator":  "Ramp Crew 2"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-MAA-E02",
+        "code":  "E02",
+        "airport":  "VOMM",
+        "terminal":  "Terminal 5",
+        "status":  "conflict",
+        "assignedFlightId":  "FLT-1013",
+        "capacity":  "Heavy / A380",
+        "hasConflict":  true,
+        "conflictReason":  "LVP fog arrival spacing pushed AS-318 turnaround into AS-402 tow-in slot.",
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1013",
+                             "flightNumber":  "AS-318",
+                             "start":  "2026-11-30T09:30:00Z",
+                             "end":  "2026-11-30T11:10:00Z",
+                             "estimatedStart":  "2026-11-30T10:15:00Z",
+                             "estimatedEnd":  "2026-11-30T12:05:00Z",
+                             "isConflict":  true
+                         },
+                         {
+                             "flightId":  "FLT-1017",
+                             "flightNumber":  "AS-402",
+                             "start":  "2026-11-30T11:35:00Z",
+                             "end":  "2026-11-30T13:20:00Z",
+                             "estimatedStart":  "2026-11-30T11:35:00Z",
+                             "estimatedEnd":  "2026-11-30T13:35:00Z",
+                             "isConflict":  true
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T09:40:00Z",
+                            "flightNumber":  "AS-318",
+                            "action":  "CAT III approach holding",
+                            "operator":  "HAL Stand Control"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-MAA-E09",
+        "code":  "E09",
+        "airport":  "VOMM",
+        "terminal":  "Terminal 5",
+        "status":  "free",
+        "assignedFlightId":  null,
+        "capacity":  "Heavy / A380",
+        "hasConflict":  false,
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1028",
+                             "flightNumber":  "AS-604",
+                             "start":  "2026-11-30T14:40:00Z",
+                             "end":  "2026-11-30T16:30:00Z",
+                             "estimatedStart":  "2026-11-30T14:40:00Z",
+                             "estimatedEnd":  "2026-11-30T16:30:00Z"
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T08:50:00Z",
+                            "flightNumber":  "AS-094",
+                            "action":  "Stand vacated",
+                            "operator":  "HAL Stand Control"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-HYD-F05",
+        "code":  "F05",
+        "airport":  "VOHS",
+        "terminal":  "Terminal 1",
+        "status":  "occupied",
+        "assignedFlightId":  "FLT-1016",
+        "capacity":  "Widebody",
+        "hasConflict":  false,
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1016",
+                             "flightNumber":  "AS-388",
+                             "start":  "2026-11-30T10:10:00Z",
+                             "end":  "2026-11-30T12:05:00Z",
+                             "estimatedStart":  "2026-11-30T10:15:00Z",
+                             "estimatedEnd":  "2026-11-30T12:10:00Z"
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T10:12:00Z",
+                            "flightNumber":  "AS-388",
+                            "action":  "Catering truck cleared",
+                            "operator":  "Airport Ops"
+                        }
+                    ]
+    },
+    {
+        "id":  "GATE-HYD-F10",
+        "code":  "F10",
+        "airport":  "VOHS",
+        "terminal":  "Terminal 2",
+        "status":  "free",
+        "assignedFlightId":  null,
+        "capacity":  "Narrowbody",
+        "hasConflict":  false,
+        "schedule":  [
+                         {
+                             "flightId":  "FLT-1030",
+                             "flightNumber":  "AS-640",
+                             "start":  "2026-11-30T15:20:00Z",
+                             "end":  "2026-11-30T17:00:00Z",
+                             "estimatedStart":  "2026-11-30T15:20:00Z",
+                             "estimatedEnd":  "2026-11-30T17:00:00Z"
+                         }
+                     ],
+        "history":  [
+                        {
+                            "timestamp":  "2026-11-30T09:30:00Z",
+                            "flightNumber":  "AS-155",
+                            "action":  "Pushback completed",
+                            "operator":  "Airport Ops"
+                        }
+                    ]
+    }
+]
+
+
